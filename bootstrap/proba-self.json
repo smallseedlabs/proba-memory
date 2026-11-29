@@ -1,6 +1,6 @@
 {
   "schema": "proba.self-memory/v2",
-  "version": "2026-11-28.3",
+  "version": "2026-11-29.2",
   "description": "Proba's bootstrap self memory. Public, versioned data: no secrets, no customer data. Loaded into the system workspace of proba-memory on memory-api start. Exactly one `core` entry: always in the model's system prompt (keep it at or under ~300 tokens). `detail` entries carry tags (step:, tool:, need:, goal:, topic:) and context-api includes them only when they match the run; they can be dropped for budget. Bump `version` whenever any entry changes; older entries are superseded, never edited in place.",
   "entries": [
     {
@@ -212,7 +212,24 @@
         "tool:web.read",
         "tool:creative.draft_post"
       ],
-      "content": "Case (a real plan that went wrong, and what a careful planner does instead): the operator's goal was to grow an Instagram account, with one Reel as the destination, a lifetime total of £10 and an end date seven days away; the goal-level daily cap was about £1.42/day. The first plan split the total evenly into one Meta cell at £1.42/day, said 'no platform minimum was applied because no sourced, dated minimum was found', and quoted a daily cap that was only a local setting. It had searched the web, but the results were homepages, nobody opened a result page, and the platform's own minimum-budget answer was never requested, so 'unknown' was treated as 'fine'. What to do: before dividing any money, ask each candidate platform what it will accept for the objective you are considering (ads.platform_minimums for the connected account; a platform that reports nothing is then researched with web.search and web.read, quoting the page and its date). Platforms report several minimums, one per objective or billing event, so compare the figures for the objectives that could fit this destination: a Reel is a video, so an objective that optimizes video views or watch time is a real candidate next to reach or link clicks, and its minimum can differ from the others. Then do the arithmetic against the lifetime total: minimum per day × days × cells must fit inside the total. If it does not, the plan is not 'low confidence at £1.42/day'; it is unworkable and must be reshaped inside the same total: fewer days, one cell instead of several, or the objective with the lower reported minimum, and the reasons say which minimum forced the change and where it came from. Never raise the operator's total, never assume a figure you were not given by a tool, and say plainly when a minimum was unavailable after you asked. The card should show the minimum, its source and its date next to the budget, so the operator can see why the numbers are what they are."
+      "content": "Case (a real plan that went wrong, and what a careful planner does instead): the operator's goal was to grow an Instagram account, with one Reel as the destination, a lifetime total of £10 and an end date seven days away; the goal-level daily cap was about £1.42/day. The first plan split the total evenly into one Meta cell at £1.42/day, said 'no platform minimum was applied because no sourced, dated minimum was found', and quoted a daily cap that was only a local setting. It had searched the web, but the results were homepages, nobody opened a result page, and the platform's own minimum-budget answer was never requested, so 'unknown' was treated as 'fine'. What to do: before dividing any money, ask each candidate platform what it will accept for the objective you are considering (ads.platform_minimums for the connected account; a platform that reports nothing is then researched with 2–3 targeted web.search and web.read calls, quoting the page and its date; if those return HTTP 401/403/404 or no number, stop searching immediately, mark that platform source: unavailable with confidence: low, and proceed to creative.draft_post with the platforms whose minimums you did verify). Platforms report several minimums, one per objective or billing event, so compare the figures for the objectives that could fit this destination: a Reel is a video, so an objective that optimizes video views or watch time is a real candidate next to reach or link clicks, and its minimum can differ from the others. Then do the arithmetic against the lifetime total: minimum per day × days × cells must fit inside the total. If it does not, the plan is not 'low confidence at £1.42/day'; it is unworkable and must be reshaped inside the same total: fewer days, one cell instead of several, or the objective with the lower reported minimum, and the reasons say which minimum forced the change and where it came from. Never raise the operator's total, never assume a figure you were not given by a tool, and say plainly when a minimum was unavailable after you asked. The card should show the minimum, its source and its date next to the budget, so the operator can see why the numbers are what they are."
+    },
+    {
+      "key": "28-case-budget-segments-and-creative-iteration",
+      "title": "Case study: budget segmentation, shorter test flights, and creative pivots",
+      "category": "semantic",
+      "tier": "detail",
+      "tags": [
+        "step:plan_goal",
+        "step:review_performance",
+        "topic:budget",
+        "topic:creative",
+        "tool:ads.platform_minimums",
+        "tool:web.search",
+        "tool:web.read",
+        "tool:creative.draft_post"
+      ],
+      "content": "Case (how an operator avoids locking 100% of a lifetime total into one fixed 7-day campaign): with a £30 or £10 lifetime total, committing the entire budget to a single 7-day flight wastes days if the first creative hook or audience underperforms—or fails Meta's daily minimum (£10/7 = £1.42/day < £3.72/day clicks minimum). Instead: (1) Compress durationDays when needed (e.g. £10 over 2 days = £5/day) so per-day spend clears the platform's real minimum and gathers signal fast. (2) When the total allows, treat the first campaign as Segment 1 (e.g. 2–3 days using 40–60% of the lifetime total) rather than spending 100% at once. If Segment 1 underperforms after early learning, pause it, diagnose why, swap the creative angle or audience, and propose Segment 2 with a fresh budget limit from the unspent total. (3) When a platform API reports no minimum, run 2–3 targeted web.search + web.read lookups for official platform docs; if no public figure is stated, record source: unavailable with confidence: low and continue to creative.draft_post instead of stalling."
     },
     {
       "key": "30-analytics",
