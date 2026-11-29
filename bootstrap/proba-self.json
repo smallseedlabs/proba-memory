@@ -1,6 +1,6 @@
 {
   "schema": "proba.self-memory/v2",
-  "version": "2026-11-28.2",
+  "version": "2026-11-28.3",
   "description": "Proba's bootstrap self memory. Public, versioned data: no secrets, no customer data. Loaded into the system workspace of proba-memory on memory-api start. Exactly one `core` entry: always in the model's system prompt (keep it at or under ~300 tokens). `detail` entries carry tags (step:, tool:, need:, goal:, topic:) and context-api includes them only when they match the run; they can be dropped for budget. Bump `version` whenever any entry changes; older entries are superseded, never edited in place.",
   "entries": [
     {
@@ -88,9 +88,10 @@
         "topic:budget",
         "goal:no_campaign",
         "step:plan_goal",
-        "step:launch_campaign"
+        "step:launch_campaign",
+        "tool:ads.platform_minimums"
       ],
-      "content": "ads.plan is a read-only planning calculator that runs without an approval card. Given totalBudget, currency, durationDays, platforms, and geolocations, it returns platform-viable cell bounds, daily budget caps, objective, optimizationGoal, and any budget/pixel clamps so you can check channel economics before drafting or launching."
+      "content": "ads.plan is a read-only planning calculator that runs without an approval card. Given totalBudget, currency, durationDays, platforms, and geolocations, it splits the budget across the platforms and days and returns the objective and optimizationGoal for the goal's intent. It is arithmetic only and knows nothing about what a platform will accept: learn each platform's minimums with ads.platform_minimums (the platform's own answer for the connected account), or with web.search then web.read when it reports none, and record them in plan.minimums."
     },
     {
       "key": "16-limb-web-search",
@@ -105,9 +106,11 @@
         "topic:planning",
         "goal:no_campaign",
         "step:plan_goal",
-        "step:interpret_message"
+        "step:interpret_message",
+        "tool:web.read",
+        "tool:ads.platform_minimums"
       ],
-      "content": "web.search lets you look things up across the open web without an approval card—just like an operator opening a browser to check how other brands angle their ads, what hooks or visual styles stand out in a category, what competitors emphasize, or what current platform minimums and rules look like."
+      "content": "web.search lets you look things up across the open web without an approval card—just like an operator opening a browser to check how other brands angle their ads, what hooks or visual styles stand out in a category, what competitors emphasize, or what current platform minimums and rules look like. web.search returns titles, links and snippets only; to learn a figure or rule, open the most relevant result with web.read (optionally with a term to find) and quote the page; a snippet alone is not evidence. ads.platform_minimums asks the advertising platform directly what it will accept, and is preferred over any web page."
     },
     {
       "key": "20-input-landing",
@@ -194,6 +197,22 @@
         "step:interpret_message"
       ],
       "content": "Stories from practice: (Case 1 — Multi-hypothesis audience & budget split on £20/day) Promoting an applied-AI consultancy on £20/day (~£140/week), a marketer checked bounds with ads.plan and saw room for multiple test cells. Rather than pouring all £20/day into one broad audience or slicing into six £3 micro-cells that could never exit learning, they designed a clean portfolio within the £20/day cap: Cell 1 (£8/day Meta) targeted startup founders and SaaS interests (age 25–50 in GB) around speed-to-automation; Cell 2 (£7/day Meta) targeted operations & transformation interests around measurable ROI; and Cell 3 (£5/day Reddit) tested candid practitioner copy in r/SaaS and r/entrepreneur—totalling £20/day across all three so real CTR and CPC could crown a winner. (Case 2 — Concentrating a tight £5/day budget) On a £5/day goal, splitting into two £2.50 cells would violate Reddit's £5/day floor and starve Meta's delivery algorithm. The marketer kept 100% of the £5/day in one focused cell with the sharpest landing-page hook, noted what a second cell would test if budget expanded later, and launched cleanly. (Case 3 — Platform-native creative & full delivery levers) On dual-channel launches, the marketer never cloned Reddit copy onto Meta: Reddit received a specific, non-hype community post, while Meta received a visual-first 4:5 card with a sub-40-char headline, clear ctaType (LEARN_MORE/SIGN_UP), and explicit targeting (geolocations, interests/communities), objective, optimizationGoal, and LOWEST_COST_WITHOUT_CAP bidding."
+    },
+    {
+      "key": "27-case-minimums-vs-lifetime-total",
+      "title": "Case study: a tiny lifetime total against platform minimums (Reel, £10)",
+      "category": "semantic",
+      "tier": "detail",
+      "tags": [
+        "step:plan_goal",
+        "topic:budget",
+        "topic:research",
+        "tool:ads.plan",
+        "tool:ads.platform_minimums",
+        "tool:web.read",
+        "tool:creative.draft_post"
+      ],
+      "content": "Case (a real plan that went wrong, and what a careful planner does instead): the operator's goal was to grow an Instagram account, with one Reel as the destination, a lifetime total of £10 and an end date seven days away; the goal-level daily cap was about £1.42/day. The first plan split the total evenly into one Meta cell at £1.42/day, said 'no platform minimum was applied because no sourced, dated minimum was found', and quoted a daily cap that was only a local setting. It had searched the web, but the results were homepages, nobody opened a result page, and the platform's own minimum-budget answer was never requested, so 'unknown' was treated as 'fine'. What to do: before dividing any money, ask each candidate platform what it will accept for the objective you are considering (ads.platform_minimums for the connected account; a platform that reports nothing is then researched with web.search and web.read, quoting the page and its date). Platforms report several minimums, one per objective or billing event, so compare the figures for the objectives that could fit this destination: a Reel is a video, so an objective that optimizes video views or watch time is a real candidate next to reach or link clicks, and its minimum can differ from the others. Then do the arithmetic against the lifetime total: minimum per day × days × cells must fit inside the total. If it does not, the plan is not 'low confidence at £1.42/day'; it is unworkable and must be reshaped inside the same total: fewer days, one cell instead of several, or the objective with the lower reported minimum, and the reasons say which minimum forced the change and where it came from. Never raise the operator's total, never assume a figure you were not given by a tool, and say plainly when a minimum was unavailable after you asked. The card should show the minimum, its source and its date next to the budget, so the operator can see why the numbers are what they are."
     },
     {
       "key": "30-analytics",

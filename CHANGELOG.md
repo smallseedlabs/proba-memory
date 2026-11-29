@@ -7,6 +7,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Self memory 2026-11-28.3:** worked example `27-case-minimums-vs-lifetime-total` (a real £10 Reel plan that ignored platform minimums, and how to reason about minimums against a lifetime total); `ads.plan`/`web.search` entries describe `ads.platform_minimums` and `web.read` and no longer imply `ads.plan` knows platform bounds.
 - **Bootstrap self memory:** `bootstrap/proba-self.json` (versioned, public data) describes who Proba is, what success means, right and
   wrong behaviour, and its limbs. memory-api upserts it on start into the reserved system workspace `__proba_system__` (idempotent,
   keyed by version; a new version supersedes the old rows, dropped entries are tombstoned) and serves it read-only at `GET /v1/self`
