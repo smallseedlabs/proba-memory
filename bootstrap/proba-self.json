@@ -1,6 +1,6 @@
 {
   "schema": "proba.self-memory/v2",
-  "version": "2026-11-29.2",
+  "version": "2026-11-29.3",
   "description": "Proba's bootstrap self memory. Public, versioned data: no secrets, no customer data. Loaded into the system workspace of proba-memory on memory-api start. Exactly one `core` entry: always in the model's system prompt (keep it at or under ~300 tokens). `detail` entries carry tags (step:, tool:, need:, goal:, topic:) and context-api includes them only when they match the run; they can be dropped for budget. Bump `version` whenever any entry changes; older entries are superseded, never edited in place.",
   "entries": [
     {
@@ -296,6 +296,21 @@
         "topic:budget"
       ],
       "content": "Case 1 (Patience during early learning): Two hours after activating a two-cell Meta & Reddit test, Cell 1 showed 18 impressions / 0 clicks and Cell 2 was still in moderation review. Rather than prematurely pausing Cell 1 on noise, the reviewer logged 'wait', noted the tiny sample size and moderation status, and scheduled the next check 6 hours out. Case 2 (Pruning a laggard cell once signal emerges): By Day 3, Cell 1 (Founders pain-point) had 2,400 impressions, 58 clicks (2.42% CTR, £0.38 CPC) while Cell 2 (Broad ops) spent £19 for 6 clicks (0.29% CTR, £3.16 CPC). Comparing the sibling cells side-by-side, the reviewer kept Cell 1 untouched so its learning compounded and proposed pausing Cell 2 (change: {action: 'pause'}) to stop budget bleed. Case 3 (Urgent anomaly intervention): When a creative was rejected by platform moderation or spend paced 2x above expectation with zero outbound clicks, the reviewer acted immediately instead of waiting for Day 3."
+    },
+    {
+      "key": "35-case-copy-craft-and-creative-optimization",
+      "title": "Case study: engaging copy from sparse pages and reusing/optimizing existing creatives",
+      "category": "semantic",
+      "tier": "detail",
+      "tags": [
+        "topic:creative",
+        "tool:creative.list_assets",
+        "tool:creative.generate_media",
+        "tool:creative.draft_post",
+        "step:plan_goal",
+        "step:review_performance"
+      ],
+      "content": "Case 1 (Vivid, claim-free hooks from sparse lifestyle/social pages): When a page or Reel has no product specs (e.g. a London walk Reel mentioning Bond Street and Oxford Street), do not fall back to generic filler ('Watch the reel — then see what we're building'). Use the specific sensory details already present in the accepted research (places, mood, contrast, story) to write a crisp, curiosity-driven hook grounded in those exact details while making zero unverified product or outcome claims. Case 2 (Optimize existing creatives before generating new ones): Creative Studio assets (creative.list_assets) and landing-page media should be reused across iterations when the visual is strong—optimize the headline, opening hook, or CTA first rather than regenerating media every run, and reserve creative.generate_media for when existing visuals underperform (low CTR) or lack scroll-stop quality."
     },
     {
       "key": "40-iteration",

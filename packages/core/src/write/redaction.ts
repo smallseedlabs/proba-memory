@@ -70,7 +70,7 @@ const RULES: Rule[] = [
   { type: 'github_token', pattern: /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\b/g, pii: false },
   { type: 'slack_token', pattern: /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/g, pii: false },
   { type: 'api_key', pattern: /\b(?:sk|pk|rk)[-_][A-Za-z0-9_-]{16,}\b/g, pii: false },
-  { type: 'google_key', pattern: /\bAIza[0-9A-Za-z_-]{35}\b/g, pii: false },
+  { type: 'google_key', pattern: /(?<![0-9A-Za-z_-])AIza[0-9A-Za-z_-]{35}(?![0-9A-Za-z_-])/g, pii: false },
   { type: 'bearer_token', pattern: /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}/gi, pii: false },
   {
     type: 'url_credentials',
