@@ -9,3 +9,4 @@ export * from './outcome-linker.js';
 export * from './token-counter.js';
 export * from './text-search.js';
 export * from './job-config-store.js';
+export * from './platform-knowledge-store.js';

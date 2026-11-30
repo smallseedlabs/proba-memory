@@ -279,6 +279,59 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/knowledge/platforms:
+    get:
+      tags: [Memory]
+      operationId: listPlatformKnowledge
+      summary: List non-expired shared platform knowledge entries
+      security:
+        - firebaseIdToken: []
+        - contextServiceToken: []
+      description: |
+        Returns non-expired platform knowledge entries (e.g. minimum daily budgets per platform, objective, and currency).
+        Shared across workspaces; accessible to authenticated users and service callers without tenant scope.
+      parameters:
+        - name: platform
+          in: query
+          schema: { type: string }
+        - name: currency
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Non-expired platform knowledge entries.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlatformKnowledgeList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    put:
+      tags: [Memory]
+      operationId: upsertPlatformKnowledge
+      summary: Upsert a shared platform knowledge entry
+      security:
+        - firebaseIdToken: []
+        - contextServiceToken: []
+      description: |
+        Upserts a shared platform knowledge entry keyed by (platform, objective, currency).
+        Accessible to service callers and administrators.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlatformKnowledgeUpsertRequest' }
+      responses:
+        '200':
+          description: The upserted platform knowledge entry.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlatformKnowledgeUpsertResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
   /v1/retrievals/{id}:
     get:
       tags: [Memory]
@@ -834,3 +887,47 @@ components:
         runs:
           type: array
           items: { $ref: '#/components/schemas/JobRun' }
+    PlatformKnowledgeEntry:
+      type: object
+      required: [platform, objective, currency, field, minDailyBudget, source, sourceUrl, quote, asOf, ttlSeconds, confidence, updatedAt]
+      properties:
+        platform: { type: string }
+        objective: { type: string }
+        currency: { type: string }
+        field: { type: [string, 'null'] }
+        minDailyBudget: { type: number }
+        source: { type: string }
+        sourceUrl: { type: [string, 'null'] }
+        quote: { type: [string, 'null'] }
+        asOf: { type: string, format: date-time }
+        ttlSeconds: { type: integer }
+        confidence: { type: [string, 'null'] }
+        updatedAt: { type: string, format: date-time }
+    PlatformKnowledgeList:
+      type: object
+      required: [entries]
+      properties:
+        entries:
+          type: array
+          items: { $ref: '#/components/schemas/PlatformKnowledgeEntry' }
+    PlatformKnowledgeUpsertRequest:
+      type: object
+      additionalProperties: false
+      required: [platform, objective, currency, minDailyBudget, source, asOf]
+      properties:
+        platform: { type: string, minLength: 1, maxLength: 64 }
+        objective: { type: string, minLength: 1, maxLength: 128 }
+        currency: { type: string, minLength: 1, maxLength: 16 }
+        field: { type: [string, 'null'], minLength: 1, maxLength: 128 }
+        minDailyBudget: { type: number, minimum: 0 }
+        source: { type: string, minLength: 1, maxLength: 128 }
+        sourceUrl: { type: [string, 'null'], format: uri, maxLength: 2048 }
+        quote: { type: [string, 'null'], minLength: 1, maxLength: 2000 }
+        asOf: { type: string, format: date-time }
+        ttlSeconds: { type: integer, minimum: 1 }
+        confidence: { type: [string, 'null'], minLength: 1, maxLength: 32 }
+    PlatformKnowledgeUpsertResponse:
+      type: object
+      required: [entry]
+      properties:
+        entry: { $ref: '#/components/schemas/PlatformKnowledgeEntry' }
