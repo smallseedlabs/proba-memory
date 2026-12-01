@@ -18,6 +18,7 @@ import {
   type MemoryStore,
   type OutboxStore,
   type OutcomeLinker,
+  type PlatformKnowledgeStore,
   type RetrievalLogStore,
   type ScoringProfileStore,
   type TokenCounter,
@@ -42,6 +43,8 @@ export interface RuntimeNeeds {
   jobRuns?: boolean;
   /** The read API's rate limiter (MEMORY_API_RATE_LIMITER) is created by the app; declaring it lets the production guards check it. */
   rateLimiter?: boolean;
+  /** Shared platform knowledge store. */
+  platformKnowledge?: boolean;
 }
 
 export interface CreateRuntimeOptions {
@@ -77,6 +80,8 @@ export interface Runtime {
   profiles: ScoringProfileStore;
   logStore: RetrievalLogStore;
   tokens: TokenCounter;
+  /** Needs `platformKnowledge`. */
+  platformKnowledge: PlatformKnowledgeStore;
   /** Needs `jobs`. */
   jobRuns: JobRunStore;
   jobConfigs: JobConfigStore;
@@ -136,6 +141,7 @@ export async function createRuntime(config: AppConfig, options: CreateRuntimeOpt
   }
   const llm = needs.llm ? track(await registries.llmProvider.create(a.llmProvider, deps)) : undefined;
   const profiles = needs.retrieval ? track(await registries.scoringProfileStore.create(a.scoringProfileStore, deps)) : undefined;
+  const platformKnowledge = needs.platformKnowledge ? track(await registries.platformKnowledgeStore.create(a.memoryStore, deps)) : undefined;
   const logStore = needs.retrieval ? track(await registries.retrievalLogStore.create(a.retrievalLogStore, deps)) : undefined;
   const tokens = needs.retrieval ? await registries.tokenCounter.create(a.tokenCounter, deps) : undefined;
   const jobRuns = needs.jobs || needs.jobRuns ? track(await registries.jobRunStore.create(a.jobRunStore, deps)) : undefined;
@@ -186,6 +192,9 @@ export async function createRuntime(config: AppConfig, options: CreateRuntimeOpt
     },
     get tokens() {
       return tokens ?? notCreated('token counter', 'retrieval')();
+    },
+    get platformKnowledge() {
+      return platformKnowledge ?? notCreated('platform knowledge store', 'platformKnowledge')();
     },
     get jobRuns() {
       return jobRuns ?? notCreated('job run store', 'jobs or jobRuns')();

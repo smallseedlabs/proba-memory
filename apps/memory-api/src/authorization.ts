@@ -31,6 +31,11 @@ export interface Session {
  */
 export const CONTEXT_READER_ROUTES: ReadonlySet<string> = new Set(['POST /v1/memories/search', 'GET /v1/memories/:id', 'GET /v1/profiles', 'GET /v1/self']);
 
+/**
+ * Shared platform knowledge routes accessible to service callers (without X-Act-As or tenant scope).
+ */
+export const SERVICE_KNOWLEDGE_ROUTES: ReadonlySet<string> = new Set(['GET /v1/knowledge/platforms', 'PUT /v1/knowledge/platforms']);
+
 export function sessionFromAssertion(assertion: ActAsAssertionClaims, tokenJti: string): Session {
   return {
     subject: CONTEXT_READER_ROLE,

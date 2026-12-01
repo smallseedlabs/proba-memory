@@ -27,6 +27,7 @@ import {
   InMemoryEventBus,
   InMemoryJobRunStore,
   InMemoryMemoryStore,
+  InMemoryPlatformKnowledgeStore,
   InMemoryRateLimiter,
   InMemoryRetrievalLogStore,
   InMemoryScoringProfileStore,
@@ -43,7 +44,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import type { OutgoingHttpHeaders } from 'node:http';
 import type { FastifyInstance } from 'fastify';
-import type { JobRunStore, RetrievalLogStore, ScoringProfileStore } from '@smallseedlabs/proba-memory-core';
+import type { JobRunStore, PlatformKnowledgeStore, RetrievalLogStore, ScoringProfileStore } from '@smallseedlabs/proba-memory-core';
 import { buildServer, type ReadinessCheck } from './server.js';
 
 export const TOPIC = 'proba.audit.events';
@@ -96,6 +97,7 @@ export interface HarnessOptions {
   /** Replace the store and index (to run the same server on Postgres). */
   store?: MemoryStore;
   index?: VectorIndex;
+  platformKnowledge?: PlatformKnowledgeStore;
   /** Replace the emitter used for reads (to make auditing fail). */
   emitter?: (base: AuditEmitter) => AuditEmitter;
 }
@@ -112,10 +114,12 @@ export interface Harness {
   logStore: RetrievalLogStore;
   jobRuns: JobRunStore;
   profiles: ScoringProfileStore;
+  platformKnowledge: PlatformKnowledgeStore;
   /** Insert memories (with vectors from the embedder) into a workspace and index them. */
   seed(workspaceId: string, items: Partial<MemoryInsert>[]): Promise<Memory[]>;
   get(path: string, token?: string | null, headers?: Record<string, string>): Promise<{ status: number; body: any; headers: OutgoingHttpHeaders }>;
   post(path: string, body: unknown, token?: string | null, headers?: Record<string, string>): Promise<{ status: number; body: any; headers: OutgoingHttpHeaders }>;
+  put(path: string, body: unknown, token?: string | null, headers?: Record<string, string>): Promise<{ status: number; body: any; headers: OutgoingHttpHeaders }>;
   /** The signers of the bridge's service token and the Hub's assertion (present when `contextReader` is on). */
   signers: ContextBridgeSigners;
   /**
@@ -160,6 +164,7 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
   const embedder = new HashEmbedder({ dimension: config.postgres.embeddingDimension, nodeEnv: 'test', allowLocal: false });
   const profiles = new InMemoryScoringProfileStore(clock);
   await profiles.ensureDefault();
+  const platformKnowledge = options.platformKnowledge ?? new InMemoryPlatformKnowledgeStore(clock);
   const logStore = new InMemoryRetrievalLogStore();
   const jobRuns = new InMemoryJobRunStore();
   const bus = new InMemoryEventBus(clock);
@@ -190,6 +195,7 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
     limiter,
     store: memoryStore,
     profiles,
+    platformKnowledge,
     retrieval,
     logStore,
     jobRuns,
@@ -209,11 +215,11 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
   };
   const authHeader = (token: string | null | undefined): Record<string, string> => (token ? { authorization: `Bearer ${token}` } : {});
 
-  const send = async (method: 'GET' | 'POST', url: string, headers: Record<string, string>, payload?: unknown) => {
+  const send = async (method: 'GET' | 'POST' | 'PUT', url: string, headers: Record<string, string>, payload?: unknown) => {
     const res = await app.inject({
       method,
       url,
-      headers: { ...(method === 'POST' ? { 'content-type': 'application/json' } : {}), ...headers },
+      headers: { ...(method === 'POST' || method === 'PUT' ? { 'content-type': 'application/json' } : {}), ...headers },
       ...(payload !== undefined ? { payload: typeof payload === 'string' ? payload : JSON.stringify(payload) } : {}),
     });
     return { status: res.statusCode, body: parse(res), headers: res.headers };
@@ -232,6 +238,7 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
     logStore,
     jobRuns,
     profiles,
+    platformKnowledge,
     signers,
     async seed(workspaceId, items) {
       const out: Memory[] = [];
@@ -261,6 +268,15 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
     async post(path, body, token = TOKENS.viewer, headers = {}) {
       const res = await app.inject({
         method: 'POST',
+        url: path,
+        headers: { 'content-type': 'application/json', ...authHeader(token), ...headers },
+        payload: typeof body === 'string' ? body : JSON.stringify(body),
+      });
+      return { status: res.statusCode, body: parse(res), headers: res.headers };
+    },
+    async put(path, body, token = TOKENS.admin, headers = {}) {
+      const res = await app.inject({
+        method: 'PUT',
         url: path,
         headers: { 'content-type': 'application/json', ...authHeader(token), ...headers },
         payload: typeof body === 'string' ? body : JSON.stringify(body),

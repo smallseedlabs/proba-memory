@@ -20,3 +20,4 @@ export * from './outcome-linker.js';
 export * from './job-config-store.js';
 export * from './embedding-migration-store.js';
 export * from './context-bridge-auth.js';
+export * from './platform-knowledge-store.js';

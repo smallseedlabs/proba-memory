@@ -8,3 +8,4 @@ export * from './job-run-store.js';
 export * from './outbox-store.js';
 export * from './job-config-store.js';
 export * from './embedding-migration-store.js';
+export * from './platform-knowledge-store.js';
