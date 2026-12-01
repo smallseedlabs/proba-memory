@@ -153,7 +153,13 @@ describe('audit stream to memory to retrieval on Postgres + Redis', () => {
     const before = await runtime.logStore.list(workspaceA, { limit: 100 });
     const pending = await runtime.outbox.pendingCount();
     const broken = { emit: async () => Promise.reject(new Error('outbox unavailable')), forTrace: () => broken };
-    const failing = createRetrievalService({ ...runtime, emitter: broken } as unknown as Runtime);
+    const failingRuntime = new Proxy(runtime, {
+      get(target, prop, receiver) {
+        if (prop === 'emitter') return broken;
+        return Reflect.get(target, prop, receiver);
+      },
+    }) as unknown as Runtime;
+    const failing = createRetrievalService(failingRuntime);
     await expect(failing.search(ctx(workspaceA), { query: 'brand voice warm' })).rejects.toThrow(/outbox unavailable/);
     expect((await runtime.logStore.list(workspaceA, { limit: 100 })).length).toBe(before.length);
     expect(await runtime.outbox.pendingCount()).toBe(pending);
