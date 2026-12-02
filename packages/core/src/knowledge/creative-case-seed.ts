@@ -20,12 +20,12 @@ const caseSeedEntrySchema = z
   .object({
     title: z.string().min(1).max(200),
     situation: situationSchema,
-    weakExample: z.string().min(1).max(2000).optional(),
+    weakExample: z.string().min(1).max(2000).nullable().optional(),
     strongExample: z.string().min(1).max(2000),
     whyItWorks: z.string().min(1).max(2000),
     principles: z.array(z.string().min(1).max(100)).max(20),
     outcome: z.string().min(1).max(1000),
-    sourceRef: z.string().min(1).max(500).optional(),
+    sourceRef: z.string().min(1).max(500).nullable().optional(),
   })
   .strict();
 
