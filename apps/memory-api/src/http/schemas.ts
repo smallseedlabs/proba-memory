@@ -147,6 +147,31 @@ export type JobRunsQuery = z.output<typeof jobRunsQuerySchema>;
 
 export const noQuerySchema = z.object({}).strict();
 
+export const platformKnowledgeQuerySchema = z
+  .object({
+    platform: z.string().trim().min(1).max(64).regex(/^[A-Za-z0-9_.-]+$/, 'letters, digits and _ . - only').optional(),
+    currency: z.string().trim().min(1).max(16).regex(/^[A-Za-z0-9_-]+$/, 'letters, digits, _ and - only').optional(),
+  })
+  .strict();
+export type PlatformKnowledgeQuery = z.output<typeof platformKnowledgeQuerySchema>;
+
+export const platformKnowledgeUpsertBodySchema = z
+  .object({
+    platform: z.string().trim().min(1, 'must not be empty').max(64),
+    objective: z.string().trim().min(1, 'must not be empty').max(128),
+    currency: z.string().trim().min(1, 'must not be empty').max(16),
+    field: z.string().trim().min(1).max(128).nullable().optional(),
+    minDailyBudget: z.number().finite().min(0, 'must be non-negative'),
+    source: z.string().trim().min(1, 'must not be empty').max(128),
+    sourceUrl: z.string().trim().url('must be a valid URL').max(2048).nullable().optional(),
+    quote: z.string().trim().min(1).max(2000).nullable().optional(),
+    asOf: z.string().datetime({ offset: true, message: 'must be an ISO 8601 timestamp' }).transform((v) => new Date(v).toISOString()),
+    ttlSeconds: z.number().int().min(1, 'must be at least 1').max(365 * 24 * 60 * 60).optional(),
+    confidence: z.string().trim().min(1).max(32).nullable().optional(),
+  })
+  .strict();
+export type PlatformKnowledgeUpsertBody = z.output<typeof platformKnowledgeUpsertBodySchema>;
+
 /** The two parameters every `context-reader` call carries; checked against the assertion before any route runs. */
 export const actAsParamsSchema = z.object({ actorId: z.string().min(1).max(API_LIMITS.idMaxLength), workspaceId: z.string().min(1).max(API_LIMITS.idMaxLength) });
 

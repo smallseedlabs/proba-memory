@@ -16,6 +16,7 @@ import {
   type MemoryStore,
   type OutboxStore,
   type OutcomeLinker,
+  type PlatformKnowledgeStore,
   type RateLimiter,
   type RetrievalLogStore,
   type ScoringProfileStore,
@@ -37,6 +38,7 @@ import { InMemoryMemoryStore, InMemoryVectorIndex } from '../memory/memory-store
 import { InMemoryOutboxStore } from '../memory/outbox-store.js';
 import { InMemoryOutcomeLinker, NoopOutcomeLinker } from '../memory/outcome-linker.js';
 import { InMemoryScoringProfileStore } from '../memory/profile-store.js';
+import { InMemoryPlatformKnowledgeStore } from '../memory/platform-knowledge-store.js';
 import { InMemoryRetrievalLogStore } from '../memory/retrieval-log-store.js';
 import { ApproxTokenCounter } from '../memory/token-counter.js';
 import { PostgresEmbeddingMigrationStore } from '../postgres/embedding-migration-store.js';
@@ -45,6 +47,7 @@ import { PostgresJobRunStore } from '../postgres/job-run-store.js';
 import { PostgresMemoryStore } from '../postgres/memory-store.js';
 import { PostgresOutboxStore } from '../postgres/outbox-store.js';
 import { PostgresScoringProfileStore } from '../postgres/profile-store.js';
+import { PostgresPlatformKnowledgeStore } from '../postgres/platform-knowledge-store.js';
 import { PostgresRetrievalLogStore } from '../postgres/retrieval-log-store.js';
 import { PostgresVectorIndex } from '../postgres/vector-index.js';
 import { InMemoryRateLimiter } from '../ratelimit/memory-rate-limiter.js';
@@ -76,6 +79,7 @@ export interface Registries {
   memoryStore: AdapterRegistry<MemoryStore, AdapterDeps>;
   vectorIndex: AdapterRegistry<VectorIndex, AdapterDeps>;
   scoringProfileStore: AdapterRegistry<ScoringProfileStore, AdapterDeps>;
+  platformKnowledgeStore: AdapterRegistry<PlatformKnowledgeStore, AdapterDeps>;
   retrievalLogStore: AdapterRegistry<RetrievalLogStore, AdapterDeps>;
   jobRunStore: AdapterRegistry<JobRunStore, AdapterDeps>;
   /** Versioned job rules: JOB_CONFIG_STORE. */
@@ -118,6 +122,10 @@ export function createDefaultRegistries(): Registries {
   const scoringProfileStore = new AdapterRegistry<ScoringProfileStore, AdapterDeps>('ScoringProfileStore')
     .register('postgres', ({ pool }) => new PostgresScoringProfileStore(pool()))
     .register('memory', ({ clock }) => new InMemoryScoringProfileStore(clock));
+
+  const platformKnowledgeStore = new AdapterRegistry<PlatformKnowledgeStore, AdapterDeps>('PlatformKnowledgeStore')
+    .register('postgres', ({ pool }) => new PostgresPlatformKnowledgeStore(pool()))
+    .register('memory', ({ clock }) => new InMemoryPlatformKnowledgeStore(clock));
 
   const retrievalLogStore = new AdapterRegistry<RetrievalLogStore, AdapterDeps>('RetrievalLogStore')
     .register('postgres', ({ pool }) => new PostgresRetrievalLogStore(pool()))
@@ -225,6 +233,7 @@ export function createDefaultRegistries(): Registries {
     memoryStore,
     vectorIndex,
     scoringProfileStore,
+    platformKnowledgeStore,
     retrievalLogStore,
     jobRunStore,
     jobConfigStore,

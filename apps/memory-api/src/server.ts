@@ -17,6 +17,7 @@ import {
   type JobRunStore,
   type Logger,
   type MemoryStore,
+  type PlatformKnowledgeStore,
   type RateLimiter,
   type RetrievalContext,
   type RetrievalLogStore,
@@ -24,7 +25,7 @@ import {
   type ScoringProfileStore,
   type TokenVerifier,
 } from '@smallseedlabs/proba-memory-core';
-import { CONTEXT_READER_ROUTES, authorize, sessionFromAssertion, type Role, type Session } from './authorization.js';
+import { CONTEXT_READER_ROUTES, SERVICE_KNOWLEDGE_ROUTES, authorize, sessionFromAssertion, type Role, type Session } from './authorization.js';
 import { ApiError } from './http/errors.js';
 import {
   API_LIMITS,
@@ -35,6 +36,8 @@ import {
   memoryRetrievalsQuerySchema,
   noQuerySchema,
   parseWith,
+  platformKnowledgeQuerySchema,
+  platformKnowledgeUpsertBodySchema,
   retrievalParamsSchema,
   searchBodySchema,
   toMemoryFilter,
@@ -68,6 +71,7 @@ export interface ServerDeps {
   limiter: RateLimiter;
   store: MemoryStore;
   profiles: ScoringProfileStore;
+  platformKnowledge: PlatformKnowledgeStore;
   /** Retrieval and read auditing. Every read is recorded as memory.retrieved; if that fails the read is refused (fails closed). */
   retrieval: RetrievalService;
   /** Retrieval log for admin reads of past searches. */
@@ -160,7 +164,7 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
 
   await app.register(cors, {
     origin: api.corsOrigins.length > 0 ? api.corsOrigins : false,
-    methods: ['GET', 'POST', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'OPTIONS'],
     allowedHeaders: ['Authorization', 'Content-Type'],
     exposedHeaders: [TRACE_HEADER, 'Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining'],
     credentials: false,
@@ -307,7 +311,32 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
           return reply.code(status).send({ error: code, message, traceId: request.traceId });
         };
 
-        if (!CONTEXT_READER_ROUTES.has(`${request.method} ${routeOf(request)}`)) {
+        const routeKey = `${request.method} ${routeOf(request)}`;
+        if (SERVICE_KNOWLEDGE_ROUTES.has(routeKey)) {
+          request.session = {
+            subject: CONTEXT_READER_ROLE,
+            email: '',
+            role: CONTEXT_READER_ROLE,
+            workspaceId: api.workspaceId,
+            tokenJti: service.jti,
+          };
+          const rate = await deps.limiter.hit(`service:${CONTEXT_READER_ROLE}`, api.rateLimit.max, api.rateLimit.windowMs);
+          reply.header('X-RateLimit-Limit', String(rate.limit)).header('X-RateLimit-Remaining', String(rate.remaining));
+          if (!rate.allowed) {
+            await deny(request, 'rate_limited', 'denied', undefined, {
+              actor: caller,
+              verifier,
+              details: { caller: CONTEXT_READER_ROLE, tokenJti: service.jti },
+            });
+            return reply
+              .code(429)
+              .header('Retry-After', String(rate.retryAfterSeconds))
+              .send({ error: 'rate_limited', message: 'Too many requests. Try again shortly.', traceId: request.traceId });
+          }
+          return;
+        }
+
+        if (!CONTEXT_READER_ROUTES.has(routeKey)) {
           return refuse(403, 'insufficient_role', 'This role cannot use this route.');
         }
         const assertionHeader = request.headers[ACT_AS_HEADER];
@@ -413,6 +442,15 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
         throw new ApiError(403, 'insufficient_role', `${what} needs an administrator account.`);
       };
       const contextOf = (request: FastifyRequest, session: Session, includeCandidates = false): RetrievalContext => {
+        if (session.role === CONTEXT_READER_ROLE && !session.actAs) {
+          return {
+            workspaceId: session.workspaceId,
+            actor: { type: 'service', id: CONTEXT_READER_ROLE },
+            traceId: request.traceId,
+            includeCandidates: false,
+            auditDetails: { caller: CONTEXT_READER_ROLE, ...(session.tokenJti ? { tokenJti: session.tokenJti } : {}) },
+          };
+        }
         if (!session.actAs) return { workspaceId: session.workspaceId, actor: { type: 'user', id: session.subject }, traceId: request.traceId, includeCandidates };
         // The reader is the bridge (a service), acting for the user of the assertion: its reads are recorded under the bridge, with the
         // ids of the assertion and the token, and are limited to what that user may read.
@@ -561,6 +599,39 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
           core: core ? { id: core.id, key: core.key, version: core.version, content: core.content } : null,
           memories: views,
         };
+      });
+
+      v1.get('/knowledge/platforms', async (request) => {
+        const session = need(request);
+        const q = parseWith(platformKnowledgeQuerySchema, queryOf(request, session));
+        const entries = await deps.platformKnowledge.list(
+          {
+            ...(q.platform !== undefined ? { platform: q.platform } : {}),
+            ...(q.currency !== undefined ? { currency: q.currency } : {}),
+          },
+          deps.clock.now()
+        );
+        await deps.retrieval.recordRead(contextOf(request, session), 'platform_knowledge_list', {
+          count: entries.length,
+          ...(q.platform ? { platform: q.platform } : {}),
+          ...(q.currency ? { currency: q.currency } : {}),
+        });
+        return { entries };
+      });
+
+      v1.put('/knowledge/platforms', async (request) => {
+        const session = need(request);
+        if (session.role !== CONTEXT_READER_ROLE) {
+          await requireAdmin(request, session, 'Updating platform knowledge');
+        }
+        const body = parseWith(platformKnowledgeUpsertBodySchema, bodyOf(request, session), 'body');
+        const entry = await deps.platformKnowledge.upsert(body, deps.clock.now());
+        await deps.retrieval.recordRead(contextOf(request, session), 'platform_knowledge_upsert', {
+          platform: entry.platform,
+          objective: entry.objective,
+          currency: entry.currency,
+        });
+        return { entry };
       });
 
       v1.get('/retrievals/:id', async (request) => {

@@ -11,7 +11,7 @@ import yaml from 'js-yaml';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MEMORY_CATEGORIES, MEMORY_STATUSES } from '@smallseedlabs/proba-memory-core';
 import { makeLogEntry } from '@smallseedlabs/proba-memory-core/testing';
-import { CONTEXT_READER_ROUTES } from './authorization.js';
+import { CONTEXT_READER_ROUTES, SERVICE_KNOWLEDGE_ROUTES } from './authorization.js';
 import { API_LIMITS, SOURCE_KINDS, filterBodySchema, jobRunsQuerySchema, listQuerySchema, searchBodySchema } from './http/schemas.js';
 import { SEED, TOKENS, WORKSPACE, createHarness, type Harness } from './harness.testing.js';
 
@@ -62,13 +62,18 @@ describe('docs/openapi.yaml', () => {
     expect(doc.security).toEqual([{ firebaseIdToken: [] }]);
   });
 
-  it('lists the context-reader routes the server allows, and no others', () => {
+  it('lists the context-reader and service-knowledge routes the server allows, and no others', () => {
     const documented = operations.filter((o) => o.op.security?.some((s: object) => 'contextServiceToken' in s)).map((o) => routeKey(o.method, o.path));
-    expect(new Set(documented)).toEqual(new Set(CONTEXT_READER_ROUTES));
+    expect(new Set(documented)).toEqual(new Set([...CONTEXT_READER_ROUTES, ...SERVICE_KNOWLEDGE_ROUTES]));
   });
 
-  it('describes reads, plus search as the only POST (nothing that writes, edits or deletes a memory)', () => {
-    expect(operations.filter((o) => o.method !== 'get').map((o) => `${o.method} ${o.path}`)).toEqual(['post /v1/memories/search']);
+  it('describes reads, plus search POST and shared platform knowledge PUT (nothing that writes, edits or deletes a memory)', () => {
+    expect(
+      operations
+        .filter((o) => o.method !== 'get')
+        .map((o) => `${o.method} ${o.path}`)
+        .sort()
+    ).toEqual(['post /v1/memories/search', 'put /v1/knowledge/platforms']);
   });
 
   it('describes exactly the routes the server registers', async () => {
@@ -81,8 +86,7 @@ describe('docs/openapi.yaml', () => {
       // apart from the CORS preflight catch-all there must be no route the document does not describe.
       const tree = h.app.printRoutes({ commonPrefix: false }).replace(/^.*\* \(OPTIONS\)$/m, '');
       const entries = [...tree.matchAll(/\(([A-Z, ]+)\)/g)].map((m) => m[1].split(',').map((x) => x.trim()).filter((x) => x !== 'HEAD'));
-      expect(entries.every((methods) => methods.length === 1)).toBe(true);
-      expect(entries.map((e) => e[0]).sort()).toEqual(operations.map((o) => o.method.toUpperCase()).sort());
+      expect(entries.flatMap((e) => e).sort()).toEqual(operations.map((o) => o.method.toUpperCase()).sort());
     } finally {
       await h.close();
     }
@@ -92,8 +96,11 @@ describe('docs/openapi.yaml', () => {
     for (const { method, path, op } of operations) {
       if (path.startsWith('/v1')) {
         // The routes the context-reader role may call say so: the bridge's two credentials are an alternative to the ID token.
-        if (CONTEXT_READER_ROUTES.has(routeKey(method, path))) {
+        const key = routeKey(method, path);
+        if (CONTEXT_READER_ROUTES.has(key)) {
           expect(op.security, path).toEqual([{ firebaseIdToken: [] }, { contextServiceToken: [], actAsAssertion: [] }]);
+        } else if (SERVICE_KNOWLEDGE_ROUTES.has(key)) {
+          expect(op.security, path).toEqual([{ firebaseIdToken: [] }, { contextServiceToken: [] }]);
         } else {
           expect(op.security, path).toBeUndefined();
         }
