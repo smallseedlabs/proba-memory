@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS creative_cases (
   situation_stage   TEXT,
   situation_audience TEXT NOT NULL,
   situation_goal    TEXT NOT NULL,
-    10|  situation_platform TEXT NOT NULL,
+  situation_platform TEXT NOT NULL,
   situation_proof_available TEXT NOT NULL,
   weak_example      TEXT,
   strong_example    TEXT        NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS creative_cases (
   source            TEXT        NOT NULL CHECK (source IN ('seed', 'research', 'campaign_result')),
   source_ref        TEXT,
   embedding         vector({{EMBEDDING_DIMENSION}}),
-    20|  embedding_model   TEXT,
+  embedding_model   TEXT,
   embedding_version TEXT,
   created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at        TIMESTAMPTZ NOT NULL DEFAULT now()
