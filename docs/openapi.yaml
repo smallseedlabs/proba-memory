@@ -332,6 +332,84 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/knowledge/cases/search:
+    post:
+      tags: [Memory]
+      operationId: searchCreativeCases
+      summary: Search creative case studies by query embedding
+      description: |
+        Semantic search over creative case studies: embed the query, cosine-rank candidates, optionally
+        filter by platform, and return top k (default 5, max 10).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query, kind]
+              additionalProperties: false
+              properties:
+                query: { type: string, minLength: 1, maxLength: 2000 }
+                kind: { type: string, enum: [creative_case] }
+                k: { type: integer, minimum: 1, maximum: 10, default: 5 }
+                platform: { type: string, minLength: 1, maxLength: 32 }
+      responses:
+        '200':
+          description: Cases with similarity scores
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [cases]
+                properties:
+                  cases:
+                    type: array
+                    items:
+                      type: object
+                      required: [case, score]
+                      properties:
+                        case: { $ref: '#/components/schemas/CreativeCase' }
+                        score: { type: number }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/knowledge/cases:
+    post:
+      tags: [Memory]
+      operationId: insertCreativeCase
+      summary: Insert a creative case study
+      description: |
+        Insert a new creative case with embedding. Near-identical cases (similarity > 0.98) are updated
+        instead of creating duplicates. Service callers can write cases with source=research or
+        source=campaign_result. Only admins can write cases with source=seed.
+      security:
+        - firebaseIdToken: []
+        - contextServiceToken: []
+      x-roles: [admin, context-reader]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreativeCaseInsert' }
+      responses:
+        '200':
+          description: Case created or updated
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: { type: string, format: uuid }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: Insufficient role or source=seed not allowed for non-admin
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
   /v1/retrievals/{id}:
     get:
       tags: [Memory]
@@ -931,3 +1009,59 @@ components:
       required: [entry]
       properties:
         entry: { $ref: '#/components/schemas/PlatformKnowledgeEntry' }
+    CreativeCase:
+      type: object
+      required: [id, kind, title, situation, strongExample, whyItWorks, principles, outcome, source, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [creative_case] }
+        title: { type: string, maxLength: 200 }
+        situation:
+          type: object
+          required: [businessType, audience, goal, platform, proofAvailable]
+          properties:
+            businessType: { type: string, maxLength: 100 }
+            stage: { type: [string, 'null'], maxLength: 100 }
+            audience: { type: string, maxLength: 200 }
+            goal: { type: string, maxLength: 100 }
+            platform: { type: string, maxLength: 32 }
+            proofAvailable: { type: string, maxLength: 100 }
+        weakExample: { type: [string, 'null'], maxLength: 2000 }
+        strongExample: { type: string, maxLength: 2000 }
+        whyItWorks: { type: string, maxLength: 2000 }
+        principles:
+          type: array
+          items: { type: string, maxLength: 100 }
+          maxItems: 20
+        outcome: { type: string, maxLength: 1000 }
+        source: { type: string, enum: [seed, research, campaign_result] }
+        sourceRef: { type: [string, 'null'], maxLength: 500 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    CreativeCaseInsert:
+      type: object
+      additionalProperties: false
+      required: [kind, title, situation, strongExample, whyItWorks, principles, outcome, source]
+      properties:
+        kind: { type: string, enum: [creative_case] }
+        title: { type: string, minLength: 1, maxLength: 200 }
+        situation:
+          type: object
+          required: [businessType, audience, goal, platform, proofAvailable]
+          properties:
+            businessType: { type: string, minLength: 1, maxLength: 100 }
+            stage: { type: string, minLength: 1, maxLength: 100 }
+            audience: { type: string, minLength: 1, maxLength: 200 }
+            goal: { type: string, minLength: 1, maxLength: 100 }
+            platform: { type: string, minLength: 1, maxLength: 32 }
+            proofAvailable: { type: string, minLength: 1, maxLength: 100 }
+        weakExample: { type: string, minLength: 1, maxLength: 2000 }
+        strongExample: { type: string, minLength: 1, maxLength: 2000 }
+        whyItWorks: { type: string, minLength: 1, maxLength: 2000 }
+        principles:
+          type: array
+          items: { type: string, minLength: 1, maxLength: 100 }
+          maxItems: 20
+        outcome: { type: string, minLength: 1, maxLength: 1000 }
+        source: { type: string, enum: [seed, research, campaign_result] }
+        sourceRef: { type: string, minLength: 1, maxLength: 500 }

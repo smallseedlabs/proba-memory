@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- response bodies are inspected loosely in tests */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { NOW, TOKENS, createHarness, type Harness } from './harness.testing.js';
+import { TOKENS, createHarness, type Harness } from './harness.testing.js';
 
 let h: Harness;
 

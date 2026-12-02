@@ -67,13 +67,13 @@ describe('docs/openapi.yaml', () => {
     expect(new Set(documented)).toEqual(new Set([...CONTEXT_READER_ROUTES, ...SERVICE_KNOWLEDGE_ROUTES]));
   });
 
-  it('describes reads, plus search POST and shared platform knowledge PUT (nothing that writes, edits or deletes a memory)', () => {
+  it('describes reads, plus search POST, shared knowledge writes (nothing that writes, edits or deletes a memory)', () => {
     expect(
       operations
         .filter((o) => o.method !== 'get')
         .map((o) => `${o.method} ${o.path}`)
         .sort()
-    ).toEqual(['post /v1/memories/search', 'put /v1/knowledge/platforms']);
+    ).toEqual(['post /v1/knowledge/cases', 'post /v1/knowledge/cases/search', 'post /v1/memories/search', 'put /v1/knowledge/platforms']);
   });
 
   it('describes exactly the routes the server registers', async () => {
