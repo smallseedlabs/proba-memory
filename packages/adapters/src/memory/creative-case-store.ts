@@ -62,7 +62,7 @@ export class InMemoryCreativeCaseStore implements CreativeCaseStore {
 
   async insert(caseData: CreativeCaseInsert): Promise<{ id: string }> {
     const embeddingText = embeddingTextOf(caseData);
-    const [embedding] = await this.embedder.embed([embeddingText]);
+    const [_embedding] = await this.embedder.embed([embeddingText]);
 
     for (const existing of this.cases.values()) {
       if (cosineSimilarity(embedding, existing.embedding) > 0.98) {
@@ -123,7 +123,7 @@ export class InMemoryCreativeCaseStore implements CreativeCaseStore {
   }
 
   private toPublicCase(stored: StoredCase): CreativeCase {
-    const { embedding, ...publicFields } = stored;
+    const { embedding: _embedding, ...publicFields } = stored;
     return publicFields as CreativeCase;
   }
 
