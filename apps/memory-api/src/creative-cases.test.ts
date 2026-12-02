@@ -187,4 +187,41 @@ describe('/v1/knowledge/cases', () => {
     expect(searchRes.status).toBe(200);
     expect(Array.isArray(searchRes.body.cases)).toBe(true);
   });
+
+  it('allows service callers to search creative cases without X-Act-As', async () => {
+    const serviceToken = await h.signers.mintServiceToken();
+    const searchRes = await h.post(
+      '/v1/knowledge/cases/search',
+      {
+        query: 'B2B SaaS specific benefit',
+        kind: 'creative_case',
+        k: 5,
+      },
+      serviceToken
+    );
+
+    expect(searchRes.status).toBe(200);
+    expect(Array.isArray(searchRes.body.cases)).toBe(true);
+  });
+
+  it('refuses the service token on routes outside the knowledge allow-list', async () => {
+    const serviceToken = await h.signers.mintServiceToken();
+    // Outside SERVICE_KNOWLEDGE_ROUTES and CONTEXT_READER_ROUTES → 403 before any X-Act-As check.
+    for (const path of ['/v1/session', '/v1/memories', '/v1/jobs/runs']) {
+      const res = await h.get(path, serviceToken);
+      expect(res.status, path).toBe(403);
+      expect(res.body.error).toBe('insufficient_role');
+    }
+  });
+
+  it('refuses an expired or wrong-audience service token on cases search', async () => {
+    const searchBody = { query: 'B2B SaaS', kind: 'creative_case', k: 5 };
+    const expired = await h.post('/v1/knowledge/cases/search', searchBody, await h.signers.mintServiceToken({ iatOffset: -600, expOffset: -300 }));
+    expect(expired.status).toBe(401);
+    expect(expired.body.error).toBe('token_expired');
+
+    const wrongAud = await h.post('/v1/knowledge/cases/search', searchBody, await h.signers.mintServiceToken({ aud: 'proba-audit' }));
+    expect(wrongAud.status).toBe(401);
+    expect(wrongAud.body.error).toBe('invalid_token');
+  });
 });

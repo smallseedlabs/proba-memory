@@ -17,7 +17,8 @@ logs), stores that as typed memories in Postgres + pgvector, keeps them current 
   and emits its own `memory.*` audit events.
 
 Design, diagrams, ports and data model: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-HTTP contract: [docs/openapi.yaml](docs/openapi.yaml). Behind a flag the API also serves a narrow, per-user service role for the context bridge: [docs/CONTEXT_READER.md](docs/CONTEXT_READER.md).
+HTTP contract: [docs/openapi.yaml](docs/openapi.yaml). Behind a flag the API also serves a narrow, per-user service role for the context bridge: [docs/CONTEXT_READER.md](docs/CONTEXT_READER.md)
+(including how to add the LLM gateway's public JWK to `CONTEXT_SERVICE_PUBLIC_KEY_FILE` for shared knowledge routes).
 
 ## Quickstart (everything local, no external provider)
 
