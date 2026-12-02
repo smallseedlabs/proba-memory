@@ -1,6 +1,6 @@
 {
   "schema": "proba.self-memory/v2",
-  "version": "2026-12-02.1",
+  "version": "2026-12-02.2",
   "description": "Proba's bootstrap self memory. Public, versioned data: no secrets, no customer data. Loaded into the system workspace of proba-memory on memory-api start. Exactly one `core` entry: always in the model's system prompt (keep it at or under ~300 tokens). `detail` entries carry tags (step:, tool:, need:, goal:, topic:) and context-api includes them only when they match the run; they can be dropped for budget. Bump `version` whenever any entry changes; older entries are superseded, never edited in place.",
   "entries": [
     {
@@ -234,6 +234,22 @@
         "tool:creative.draft_post"
       ],
       "content": "Worked example — INPUTS: £10 or £30 lifetime total over a 7-day window. CONSTRAINTS: Locking 100% into a 7-day flight wastes budget on weak hooks or violates daily minimums (total ÷ days can fall below the clicks minimum ads.platform_minimums returns). If API returns no minimum, run 2–3 web.search + web.read lookups for official docs; if absent, record source: unavailable, confidence: low and proceed to creative.draft_post. DECISION: (1) On tight totals (£10), compress durationDays (shorten days until total ÷ days meets the returned minimum) to clear the returned minimum and gather fast signal. (2) When total allows (£30+), run Segment 1 (2–3 days, 40–60% of total); if early learning underperforms, pause, diagnose, pivot creative/audience, and propose Segment 2 from unspent total. WHY: Clears the returned daily minimums, preserves capital for iteration, and prevents stalling."
+    },
+    {
+      "key": "29-unknown-constraints",
+      "title": "Handling unknown platform constraints",
+      "category": "procedural",
+      "tier": "detail",
+      "tags": [
+        "topic:planning",
+        "topic:budget",
+        "tool:ads.create_campaign",
+        "tool:ads.platform_minimums",
+        "step:plan_goal",
+        "step:launch_campaign",
+        "step:handle_approval"
+      ],
+      "content": "When a platform constraint (such as minimum budget) is unknown and cannot be sourced from the platform API, web research, or cached knowledge, do not exclude the platform from the plan. Instead, keep it in the plan marked 'limit unverified'. After the operator's explicit approval and launch, attempt the real platform create operation, read the platform's error response if it fails, adjust the parameters within the approved lifetime total and end date, and retry a bounded number of times. If the platform continues to fail, rebalance that platform's budget to platforms that are working. Record what was learned (source: platform error, date observed) in platform_knowledge and use this learned constraint in future planning for that platform. Re-verify cached constraints when they become stale or when platform documentation indicates changes."
     },
     {
       "key": "30-analytics",
