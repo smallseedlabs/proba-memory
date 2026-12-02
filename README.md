@@ -34,6 +34,7 @@ export NODE_ENV=development EMBEDDER=hash LLM_PROVIDER=scripted \
 
 npm run migrate                 # create the schema (idempotent)
 npm run seed                    # load 25 development items through the real write path
+npm run seed:creative-cases     # load creative case studies (idempotent, production-safe)
 npm run search -- --limit=5 "what does the user think about discount banners with countdown timers"
 npm run job -- decay            # run the decay job once
 npm run job-config -- seed      # publish the default rules of the M2 jobs as version 1

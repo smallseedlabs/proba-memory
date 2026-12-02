@@ -56,6 +56,8 @@ COPY --from=builder --chown=proba:proba /app/apps/memory-api/package.json /app/a
 COPY --from=builder --chown=proba:proba /app/apps/memory-api/dist /app/apps/memory-api/dist
 # Bootstrap self memory seed (public, versioned data), upserted into the system workspace on start.
 COPY --chown=proba:proba bootstrap ./bootstrap
+# Creative case seed (public, versioned data) for the seed CLI.
+COPY --chown=proba:proba creative-cases-seed.json ./creative-cases-seed.json
 ENV PORT=3200
 EXPOSE 3200
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
