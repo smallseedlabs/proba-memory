@@ -33,8 +33,14 @@ export const CONTEXT_READER_ROUTES: ReadonlySet<string> = new Set(['POST /v1/mem
 
 /**
  * Shared platform knowledge routes accessible to service callers (without X-Act-As or tenant scope).
+ * Includes creative-case write and search so the LLM gateway can call them with a short-lived service JWT.
  */
-export const SERVICE_KNOWLEDGE_ROUTES: ReadonlySet<string> = new Set(['GET /v1/knowledge/platforms', 'PUT /v1/knowledge/platforms', 'POST /v1/knowledge/cases']);
+export const SERVICE_KNOWLEDGE_ROUTES: ReadonlySet<string> = new Set([
+  'GET /v1/knowledge/platforms',
+  'PUT /v1/knowledge/platforms',
+  'POST /v1/knowledge/cases',
+  'POST /v1/knowledge/cases/search',
+]);
 
 export function sessionFromAssertion(assertion: ActAsAssertionClaims, tokenJti: string): Session {
   return {

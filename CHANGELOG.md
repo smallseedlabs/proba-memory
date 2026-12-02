@@ -5,6 +5,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Service JWT on creative-case search:** `POST /v1/knowledge/cases/search` is on the service-knowledge allow-list (`SERVICE_KNOWLEDGE_ROUTES`), so `proba-llm-gateway` short-lived EdDSA tokens (`iss` `proba-context`, `aud` `proba-memory`, `sub` `context-reader`) get `200` without `X-Act-As`. `POST /v1/knowledge/cases` was already allowed. Ops: add the gateway public JWK (with `kid`) to `CONTEXT_SERVICE_PUBLIC_KEY_FILE`; see [docs/CONTEXT_READER.md](docs/CONTEXT_READER.md).
+
 ### Added
 
 - **Self memory 2026-11-28.3:** worked example `27-case-minimums-vs-lifetime-total` (a real £10 Reel plan that ignored platform minimums, and how to reason about minimums against a lifetime total); `ads.plan`/`web.search` entries describe `ads.platform_minimums` and `web.read` and no longer imply `ads.plan` knows platform bounds.

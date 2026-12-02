@@ -337,9 +337,13 @@ paths:
       tags: [Memory]
       operationId: searchCreativeCases
       summary: Search creative case studies by query embedding
+      security:
+        - firebaseIdToken: []
+        - contextServiceToken: []
       description: |
         Semantic search over creative case studies: embed the query, cosine-rank candidates, optionally
-        filter by platform, and return top k (default 5, max 10).
+        filter by platform, and return top k (default 5, max 10). Accessible to authenticated users and
+        service callers (without X-Act-As or tenant scope).
       requestBody:
         required: true
         content:

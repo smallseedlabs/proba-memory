@@ -82,3 +82,20 @@ node scripts/generate-service-keypair.mjs --kid hub-key-1 --out /secure/path/key
 Each run writes `<kid>.private.pem` (mode 0600; the signer keeps it) and `<kid>.jwks.json` (public). Give the memory-api host only the `.jwks.json` file and point the variable
 at its absolute path. Private keys are ignored by git (`*.private.pem`) and must never be committed or copied to the memory-api host. To rotate, add the new key to the key set next
 to the old one, switch the signer to the new `kid`, then remove the old key at the next restart.
+
+### LLM gateway public key (shared knowledge routes)
+
+`proba-llm-gateway` also mints short-lived EdDSA service JWTs (`iss` `proba-context`, `aud` `proba-memory`, `sub` `context-reader`, `kid` of the gateway signing key, `exp` ≤ 120s) to call the shared knowledge routes without `X-Act-As` (`POST /v1/knowledge/cases`, `POST /v1/knowledge/cases/search`, and the platform-knowledge routes). memory-api verifies those tokens against the same `CONTEXT_SERVICE_PUBLIC_KEY_FILE` JWKS as the context bridge.
+
+Ops: add the gateway's **public** JWK to that JWKS `keys` array (with its `kid`), then restart memory-api so it reloads the file. Do not put the gateway private key on the memory-api host or in this repository.
+
+```json
+{
+  "keys": [
+    { "kty": "OKP", "crv": "Ed25519", "x": "<bridge-public-x>", "kid": "bridge-key-1", "alg": "EdDSA", "use": "sig" },
+    { "kty": "OKP", "crv": "Ed25519", "x": "<gateway-public-x>", "kid": "<gateway-key-id>", "alg": "EdDSA", "use": "sig" }
+  ]
+}
+```
+
+If the gateway key was generated with `scripts/generate-service-keypair.mjs`, copy the single entry from its `<kid>.jwks.json` into the existing `CONTEXT_SERVICE_PUBLIC_KEY_FILE` `keys` array (keep every existing `kid` the bridge still uses).
