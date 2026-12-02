@@ -655,10 +655,18 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
 
       v1.post('/knowledge/cases', async (request) => {
         const session = need(request);
-        await requireAdmin(request, session, 'Creating a creative case');
+        if (session.role !== CONTEXT_READER_ROLE) {
+          await requireAdmin(request, session, 'Creating a creative case');
+        }
         const body = parseWith(creativeCaseInsertBodySchema, bodyOf(request, session), 'body');
+        // source=seed is restricted to admin/seed CLI
+        if (body.source === 'seed' && session.role !== 'admin') {
+          throw new ApiError(403, 'insufficient_role', 'Only administrators can create cases with source=seed.');
+        }
         const result = await deps.creativeCases.insert(body);
-        await deps.retrieval.recordRead(contextOf(request, session), 'creative_case_insert', {});
+        await deps.retrieval.recordRead(contextOf(request, session), 'creative_case_insert', {
+          source: body.source,
+        });
         return result;
       });
 
