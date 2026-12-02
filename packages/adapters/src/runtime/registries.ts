@@ -17,6 +17,7 @@ import {
   type OutboxStore,
   type OutcomeLinker,
   type PlatformKnowledgeStore,
+  type CreativeCaseStore,
   type RateLimiter,
   type RetrievalLogStore,
   type ScoringProfileStore,
@@ -80,6 +81,7 @@ export interface Registries {
   vectorIndex: AdapterRegistry<VectorIndex, AdapterDeps>;
   scoringProfileStore: AdapterRegistry<ScoringProfileStore, AdapterDeps>;
   platformKnowledgeStore: AdapterRegistry<PlatformKnowledgeStore, AdapterDeps>;
+  creativeCaseStore: AdapterRegistry<CreativeCaseStore, AdapterDeps>;
   retrievalLogStore: AdapterRegistry<RetrievalLogStore, AdapterDeps>;
   jobRunStore: AdapterRegistry<JobRunStore, AdapterDeps>;
   /** Versioned job rules: JOB_CONFIG_STORE. */
@@ -126,6 +128,9 @@ export function createDefaultRegistries(): Registries {
   const platformKnowledgeStore = new AdapterRegistry<PlatformKnowledgeStore, AdapterDeps>('PlatformKnowledgeStore')
     .register('postgres', ({ pool }) => new PostgresPlatformKnowledgeStore(pool()))
     .register('memory', ({ clock }) => new InMemoryPlatformKnowledgeStore(clock));
+
+  // Note: creativeCaseStore needs an embedder, which is passed separately at runtime creation.
+  const creativeCaseStore = new AdapterRegistry<CreativeCaseStore, AdapterDeps>('CreativeCaseStore');
 
   const retrievalLogStore = new AdapterRegistry<RetrievalLogStore, AdapterDeps>('RetrievalLogStore')
     .register('postgres', ({ pool }) => new PostgresRetrievalLogStore(pool()))
@@ -234,6 +239,7 @@ export function createDefaultRegistries(): Registries {
     vectorIndex,
     scoringProfileStore,
     platformKnowledgeStore,
+    creativeCaseStore,
     retrievalLogStore,
     jobRunStore,
     jobConfigStore,

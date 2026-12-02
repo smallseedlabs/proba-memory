@@ -175,6 +175,37 @@ export type PlatformKnowledgeUpsertBody = z.output<typeof platformKnowledgeUpser
 /** The two parameters every `context-reader` call carries; checked against the assertion before any route runs. */
 export const actAsParamsSchema = z.object({ actorId: z.string().min(1).max(API_LIMITS.idMaxLength), workspaceId: z.string().min(1).max(API_LIMITS.idMaxLength) });
 
+export const creativeCaseSearchBodySchema = z
+  .object({
+    query: z.string().trim().min(1, 'must not be empty').max(API_LIMITS.search.maxQueryChars),
+    kind: z.literal('creative_case'),
+    k: z.number().int().min(1).max(10).optional(),
+    platform: z.string().trim().min(1).max(32).optional(),
+  })
+  .strict();
+
+export const creativeCaseInsertBodySchema = z
+  .object({
+    kind: z.literal('creative_case'),
+    title: z.string().trim().min(1).max(200),
+    situation: z.object({
+      businessType: z.string().trim().min(1).max(100),
+      stage: z.string().trim().min(1).max(100).optional(),
+      audience: z.string().trim().min(1).max(200),
+      goal: z.string().trim().min(1).max(100),
+      platform: z.string().trim().min(1).max(32),
+      proofAvailable: z.string().trim().min(1).max(100),
+    }),
+    weakExample: z.string().trim().min(1).max(2000).optional(),
+    strongExample: z.string().trim().min(1).max(2000),
+    whyItWorks: z.string().trim().min(1).max(2000),
+    principles: z.array(z.string().trim().min(1).max(100)).max(20),
+    outcome: z.string().trim().min(1).max(1000),
+    source: z.enum(['seed', 'research', 'campaign_result']),
+    sourceRef: z.string().trim().min(1).max(500).optional(),
+  })
+  .strict();
+
 /** Turn the validated filter fields into the store's MemoryFilter (dropping what is not set). */
 export function toMemoryFilter(f: {
   categories?: readonly string[];

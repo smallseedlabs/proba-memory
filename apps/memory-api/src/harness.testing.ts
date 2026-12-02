@@ -28,6 +28,7 @@ import {
   InMemoryJobRunStore,
   InMemoryMemoryStore,
   InMemoryPlatformKnowledgeStore,
+  InMemoryCreativeCaseStore,
   InMemoryRateLimiter,
   InMemoryRetrievalLogStore,
   InMemoryScoringProfileStore,
@@ -44,7 +45,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import type { OutgoingHttpHeaders } from 'node:http';
 import type { FastifyInstance } from 'fastify';
-import type { JobRunStore, PlatformKnowledgeStore, RetrievalLogStore, ScoringProfileStore } from '@smallseedlabs/proba-memory-core';
+import type { JobRunStore, PlatformKnowledgeStore, CreativeCaseStore, RetrievalLogStore, ScoringProfileStore } from '@smallseedlabs/proba-memory-core';
 import { buildServer, type ReadinessCheck } from './server.js';
 
 export const TOPIC = 'proba.audit.events';
@@ -115,6 +116,7 @@ export interface Harness {
   jobRuns: JobRunStore;
   profiles: ScoringProfileStore;
   platformKnowledge: PlatformKnowledgeStore;
+  creativeCases: CreativeCaseStore;
   /** Insert memories (with vectors from the embedder) into a workspace and index them. */
   seed(workspaceId: string, items: Partial<MemoryInsert>[]): Promise<Memory[]>;
   get(path: string, token?: string | null, headers?: Record<string, string>): Promise<{ status: number; body: any; headers: OutgoingHttpHeaders }>;
@@ -165,6 +167,7 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
   const profiles = new InMemoryScoringProfileStore(clock);
   await profiles.ensureDefault();
   const platformKnowledge = options.platformKnowledge ?? new InMemoryPlatformKnowledgeStore(clock);
+  const creativeCases = new InMemoryCreativeCaseStore(embedder);
   const logStore = new InMemoryRetrievalLogStore();
   const jobRuns = new InMemoryJobRunStore();
   const bus = new InMemoryEventBus(clock);
@@ -196,6 +199,7 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
     store: memoryStore,
     profiles,
     platformKnowledge,
+    creativeCases,
     retrieval,
     logStore,
     jobRuns,
@@ -239,6 +243,7 @@ export async function createHarness(options: HarnessOptions = {}): Promise<Harne
     jobRuns,
     profiles,
     platformKnowledge,
+    creativeCases,
     signers,
     async seed(workspaceId, items) {
       const out: Memory[] = [];

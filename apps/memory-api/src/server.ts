@@ -18,6 +18,7 @@ import {
   type Logger,
   type MemoryStore,
   type PlatformKnowledgeStore,
+  type CreativeCaseStore,
   type RateLimiter,
   type RetrievalContext,
   type RetrievalLogStore,
@@ -38,6 +39,8 @@ import {
   parseWith,
   platformKnowledgeQuerySchema,
   platformKnowledgeUpsertBodySchema,
+  creativeCaseSearchBodySchema,
+  creativeCaseInsertBodySchema,
   retrievalParamsSchema,
   searchBodySchema,
   toMemoryFilter,
@@ -72,6 +75,7 @@ export interface ServerDeps {
   store: MemoryStore;
   profiles: ScoringProfileStore;
   platformKnowledge: PlatformKnowledgeStore;
+  creativeCases: CreativeCaseStore;
   /** Retrieval and read auditing. Every read is recorded as memory.retrieved; if that fails the read is refused (fails closed). */
   retrieval: RetrievalService;
   /** Retrieval log for admin reads of past searches. */
@@ -632,6 +636,38 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
           currency: entry.currency,
         });
         return { entry };
+      });
+
+      v1.post('/knowledge/cases/search', async (request) => {
+        const session = need(request);
+        const body = parseWith(creativeCaseSearchBodySchema, bodyOf(request, session), 'body');
+        const results = await deps.creativeCases.search({
+          query: body.query,
+          k: body.k,
+          platform: body.platform,
+        });
+        await deps.retrieval.recordRead(contextOf(request, session), 'creative_case_search', {
+          k: body.k ?? 5,
+          ...(body.platform ? { platform: body.platform } : {}),
+        });
+        return { cases: results };
+      });
+
+      v1.post('/knowledge/cases', async (request) => {
+        const session = need(request);
+        if (session.role !== CONTEXT_READER_ROLE) {
+          await requireAdmin(request, session, 'Creating a creative case');
+        }
+        const body = parseWith(creativeCaseInsertBodySchema, bodyOf(request, session), 'body');
+        // source=seed is restricted to admin/seed CLI
+        if (body.source === 'seed' && session.role !== 'admin') {
+          throw new ApiError(403, 'insufficient_role', 'Only administrators can create cases with source=seed.');
+        }
+        const result = await deps.creativeCases.insert(body);
+        await deps.retrieval.recordRead(contextOf(request, session), 'creative_case_insert', {
+          source: body.source,
+        });
+        return result;
       });
 
       v1.get('/retrievals/:id', async (request) => {

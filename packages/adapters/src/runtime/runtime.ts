@@ -19,6 +19,7 @@ import {
   type OutboxStore,
   type OutcomeLinker,
   type PlatformKnowledgeStore,
+  type CreativeCaseStore,
   type RetrievalLogStore,
   type ScoringProfileStore,
   type TokenCounter,
@@ -45,6 +46,8 @@ export interface RuntimeNeeds {
   rateLimiter?: boolean;
   /** Shared platform knowledge store. */
   platformKnowledge?: boolean;
+  /** Creative case study knowledge base. */
+  creativeCases?: boolean;
 }
 
 export interface CreateRuntimeOptions {
@@ -82,6 +85,8 @@ export interface Runtime {
   tokens: TokenCounter;
   /** Needs `platformKnowledge`. */
   platformKnowledge: PlatformKnowledgeStore;
+  /** Needs `creativeCases`. */
+  creativeCases: CreativeCaseStore;
   /** Needs `jobs`. */
   jobRuns: JobRunStore;
   jobConfigs: JobConfigStore;
@@ -142,6 +147,13 @@ export async function createRuntime(config: AppConfig, options: CreateRuntimeOpt
   const llm = needs.llm ? track(await registries.llmProvider.create(a.llmProvider, deps)) : undefined;
   const profiles = needs.retrieval ? track(await registries.scoringProfileStore.create(a.scoringProfileStore, deps)) : undefined;
   const platformKnowledge = needs.platformKnowledge ? track(await registries.platformKnowledgeStore.create(a.memoryStore, deps)) : undefined;
+  let creativeCases: CreativeCaseStore | undefined;
+  if (needs.creativeCases) {
+    if (!embedder) throw new Error('creativeCases needs embedder to be enabled');
+    const { PostgresCreativeCaseStore } = await import('../postgres/creative-case-store.js');
+    const { InMemoryCreativeCaseStore } = await import('../memory/creative-case-store.js');
+    creativeCases = track(a.memoryStore === 'postgres' ? new PostgresCreativeCaseStore(getPool(), embedder) : new InMemoryCreativeCaseStore(embedder));
+  }
   const logStore = needs.retrieval ? track(await registries.retrievalLogStore.create(a.retrievalLogStore, deps)) : undefined;
   const tokens = needs.retrieval ? await registries.tokenCounter.create(a.tokenCounter, deps) : undefined;
   const jobRuns = needs.jobs || needs.jobRuns ? track(await registries.jobRunStore.create(a.jobRunStore, deps)) : undefined;
@@ -195,6 +207,9 @@ export async function createRuntime(config: AppConfig, options: CreateRuntimeOpt
     },
     get platformKnowledge() {
       return platformKnowledge ?? notCreated('platform knowledge store', 'platformKnowledge')();
+    },
+    get creativeCases() {
+      return creativeCases ?? notCreated('creative case store', 'creativeCases')();
     },
     get jobRuns() {
       return jobRuns ?? notCreated('job run store', 'jobs or jobRuns')();
