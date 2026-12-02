@@ -7,7 +7,7 @@ import type {
   CreativeCaseStore,
   Embedder,
 } from '@smallseedlabs/proba-memory-core';
-import { iso } from './pool.js';
+import { iso, toVectorLiteral } from './pool.js';
 
 const COLUMNS = 'id, kind, title, situation_business_type, situation_stage, situation_audience, situation_goal, situation_platform, situation_proof_available, weak_example, strong_example, why_it_works, principles, outcome, source, source_ref, created_at, updated_at';
 
@@ -57,7 +57,7 @@ export class PostgresCreativeCaseStore implements CreativeCaseStore {
     const [queryVector] = await this.embedder.embed([options.query]);
 
     const conditions: string[] = ['kind = $1'];
-    const params: unknown[] = ['creative_case', queryVector, k];
+    const params: unknown[] = ['creative_case', toVectorLiteral(queryVector), k];
 
     if (options.platform) {
       params.push(options.platform.toUpperCase());
@@ -89,7 +89,7 @@ export class PostgresCreativeCaseStore implements CreativeCaseStore {
        WHERE kind = 'creative_case' AND embedding IS NOT NULL
        ORDER BY embedding <=> $1::vector
        LIMIT 1`,
-      [embedding]
+      [toVectorLiteral(embedding)]
     );
 
     if (duplicateCheck.rows.length > 0 && Number(duplicateCheck.rows[0].similarity) > 0.98) {
@@ -117,7 +117,7 @@ export class PostgresCreativeCaseStore implements CreativeCaseStore {
           caseData.outcome,
           caseData.source,
           caseData.sourceRef ?? null,
-          embedding,
+          toVectorLiteral(embedding),
           this.embedder.model,
           this.embedder.version,
           existingId,
@@ -155,7 +155,7 @@ export class PostgresCreativeCaseStore implements CreativeCaseStore {
         caseData.outcome,
         caseData.source,
         caseData.sourceRef ?? null,
-        embedding,
+        toVectorLiteral(embedding),
         this.embedder.model,
         this.embedder.version,
       ]
