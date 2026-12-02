@@ -32,7 +32,7 @@ async function main(): Promise<void> {
   const runtime = await createRuntime(config, {
     service: config.service.name,
     logger,
-    needs: { embedder: true, retrieval: true, rateLimiter: true, jobRuns: true, platformKnowledge: true, llm: config.retrieval.rerankEnabled },
+    needs: { embedder: true, retrieval: true, rateLimiter: true, jobRuns: true, platformKnowledge: true, creativeCases: true, llm: config.retrieval.rerankEnabled },
   });
   const verifier = await runtime.registries.tokenVerifier.create(config.adapters.tokenVerifier, runtime.deps);
   const limiter = await runtime.registries.rateLimiter.create(config.adapters.rateLimiter, runtime.deps);
@@ -66,6 +66,7 @@ async function main(): Promise<void> {
     store: runtime.store,
     profiles: runtime.profiles,
     platformKnowledge: runtime.platformKnowledge,
+    creativeCases: runtime.creativeCases,
     retrieval: createRetrievalService(runtime),
     logStore: runtime.logStore,
     jobRuns: runtime.jobRuns,

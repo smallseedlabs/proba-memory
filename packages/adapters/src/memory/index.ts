@@ -3,6 +3,7 @@ export * from './event-bus.js';
 export * from './outbox-store.js';
 export * from './memory-store.js';
 export * from './profile-store.js';
+export * from './creative-case-store.js';
 export * from './retrieval-log-store.js';
 export * from './job-run-store.js';
 export * from './outcome-linker.js';

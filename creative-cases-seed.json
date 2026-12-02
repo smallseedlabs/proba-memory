@@ -1,0 +1,704 @@
+{
+  "schema": "proba.creative-cases/v1",
+  "version": "2026-12-02.3",
+  "description": "Creative case study knowledge base: worked examples of ad creative across B2B, B2C, platforms, and goals. Outcomes are qualitative reasoning unless backed by a real public source.",
+  "cases": [
+    {
+      "title": "Meta Feed: B2B SaaS — Hook-first benefit",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "stage": "growth",
+        "audience": "founders and ops managers",
+        "goal": "signups",
+        "platform": "Meta",
+        "proofAvailable": "product screenshots"
+      },
+      "weakExample": "Transform your workflow. See what we're building.",
+      "strongExample": "Cut manual reporting from 4 hours to 4 minutes. Book a demo.",
+      "whyItWorks": "Specific measurable benefit in the first line, concrete pain (manual reporting), clear CTA that matches landing page offer (demo), no filler",
+      "principles": ["hook-first", "specific-benefit", "clear-cta", "pain-driven"],
+      "outcome": "High engagement because the hook names the exact problem busy ops managers face, and the benefit is concrete enough to judge relevance instantly",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Local service — Before/after visual proof",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "homeowners in service area",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "before/after photos"
+      },
+      "weakExample": "Quality home renovations. Contact us today!",
+      "strongExample": "This kitchen went from outdated to magazine-ready in 3 weeks. See your estimate in 24 hours.",
+      "whyItWorks": "Visual proof (before/after) paired with concrete timeline (3 weeks), fast response promise (24 hours), addresses homeowner curiosity (what's possible)",
+      "principles": ["visual-proof", "concrete-timeline", "fast-response", "curiosity"],
+      "outcome": "Strong lead quality because the visual proof shows real results, and the timeline makes the project feel achievable",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: New brand, no proof — Curiosity-driven angle",
+      "situation": {
+        "businessType": "consumer app",
+        "stage": "launch",
+        "audience": "early adopters",
+        "goal": "app installs",
+        "platform": "Meta",
+        "proofAvailable": "none"
+      },
+      "weakExample": "Download our new app. It's free!",
+      "strongExample": "Why are 300 beta users checking this app before coffee? Try it free.",
+      "whyItWorks": "Curiosity gap without clickbait (real beta user count), social proof from early adopters, clear CTA (try free), no fake claims",
+      "principles": ["curiosity-gap", "social-proof", "honest-claims", "clear-cta"],
+      "outcome": "Drives installs from early adopters curious about what others are discovering, without overpromising or inventing metrics",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: AI tool for developers — Native practitioner tone",
+      "situation": {
+        "businessType": "B2B AI tool",
+        "stage": "growth",
+        "audience": "developers in r/MachineLearning, r/programming",
+        "goal": "signups",
+        "platform": "Reddit",
+        "proofAvailable": "product demos"
+      },
+      "weakExample": "Revolutionary AI that transforms your workflow!",
+      "strongExample": "Spent 6 months debugging a prompt pipeline. Built this CLI to skip that for the next project. Free tier lets you test 1k calls/month.",
+      "whyItWorks": "Personal builder story (6 months debugging), specific tool type (CLI), concrete free tier (1k calls), no hype, matches Reddit's authentic practitioner tone",
+      "principles": ["authentic-tone", "builder-story", "specific-tool", "concrete-offer"],
+      "outcome": "High engagement in developer communities because it reads like a peer recommendation, not a sales pitch, and the free tier is specific enough to evaluate",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: Local restaurant — Community hook",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "neighborhood residents in location subreddit",
+        "goal": "foot traffic",
+        "platform": "Reddit",
+        "proofAvailable": "interior/dish photos"
+      },
+      "weakExample": "Best tacos in [City]. Come visit!",
+      "strongExample": "We've been making birria in [Neighborhood] since '08. If you haven't tried the quesatacos yet, Thursday's your excuse (3-for-$12 all day).",
+      "whyItWorks": "Local establishment credibility (since '08), neighborhood-specific, concrete offer (3-for-$12 Thursday), conversational tone that fits Reddit, no superlatives",
+      "principles": ["local-credibility", "concrete-offer", "conversational-tone", "no-hype"],
+      "outcome": "Positive reception because it names a real place locals know, offers a specific deal, and doesn't oversell",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Stories: Ecommerce — Pattern-interrupt visual",
+      "situation": {
+        "businessType": "ecommerce",
+        "stage": "growth",
+        "audience": "fashion-conscious consumers",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "product photos, lifestyle shots"
+      },
+      "weakExample": "Shop our latest collection. Free shipping!",
+      "strongExample": "5-second video: model pivoting in a bold print dress against stark white background. Text overlay: 'This dress, delivered tomorrow. Shop now.'",
+      "whyItWorks": "Motion + bold color stops the scroll, concrete promise (delivered tomorrow), clear CTA, matches Stories' fast-scroll format, visual quality over copy length",
+      "principles": ["pattern-interrupt", "motion", "concrete-promise", "minimal-copy"],
+      "outcome": "High click-through because the visual is bold enough to stop mid-scroll, and the delivery promise removes purchase friction",
+      "sourceRef": null
+    },
+    {
+      "title": "Search: High-intent query — Match landing page exactly",
+      "situation": {
+        "businessType": "B2B service",
+        "stage": "growth",
+        "audience": "managers searching '[tool] alternative'",
+        "goal": "signups",
+        "platform": "Search",
+        "proofAvailable": "product comparison"
+      },
+      "weakExample": "Headline: Try Our Tool | Description: The best solution for teams.",
+      "strongExample": "Headline: [Tool] Alternative – Free 14-Day Trial | Description: Same integrations, 40% lower price, no long-term contract. Start free trial.",
+      "whyItWorks": "Headline mirrors exact search query (alternative), benefits that matter to price-conscious switchers (40% lower, no contract), CTA matches landing page (free trial), no vague claims",
+      "principles": ["query-match", "specific-benefit", "cta-alignment", "honest-comparison"],
+      "outcome": "High conversion because the ad answers the exact question (is this a viable alternative), the page delivers on the promise, and pricing/terms are upfront",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Agency with case studies — Social proof from real client",
+      "situation": {
+        "businessType": "marketing agency",
+        "stage": "established",
+        "audience": "small business owners",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "client testimonials, case study results"
+      },
+      "weakExample": "Award-winning agency. Let's grow your business.",
+      "strongExample": "We helped a local HVAC company go from 2 leads/week to 15. Here's the 90-day breakdown. Book a free consult.",
+      "whyItWorks": "Specific client type (HVAC), concrete before/after (2 to 15 leads/week), time frame (90 days), offer that matches landing page (free consult), relatable industry for SMBs",
+      "principles": ["social-proof", "concrete-results", "relatable-client", "clear-cta"],
+      "outcome": "Strong lead quality because the case study is specific enough to evaluate relevance (do I have a similar lead problem?), and the consult offer is low-friction",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Reels: Consumer product — Hook in first 1 second",
+      "situation": {
+        "businessType": "consumer product",
+        "stage": "growth",
+        "audience": "busy parents",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "product demo video"
+      },
+      "weakExample": "5-second intro animation, then product reveal at 0:08",
+      "strongExample": "0:00 – hand holding product, text: 'This keeps sippy cups from leaking in the diaper bag.' 0:03 – quick demo. 0:08 – 'Shop now, ships today.'",
+      "whyItWorks": "Hook in first frame (solves a specific parent pain), no intro waste, demo by 0:03, concrete shipping promise (today), respects Reels' fast-scroll environment",
+      "principles": ["instant-hook", "pain-driven", "fast-demo", "concrete-promise"],
+      "outcome": "High completion rate because the hook names a real pain (leaking cups), the demo is fast, and busy parents decide in 3 seconds whether this solves their problem",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: B2B SaaS — Free resource as lead magnet",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "stage": "growth",
+        "audience": "marketing managers",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "none (new lead magnet)"
+      },
+      "weakExample": "Download our free guide. Learn marketing tips.",
+      "strongExample": "Free: 12-month content calendar template (pre-filled with 48 post ideas). Get it in 30 seconds.",
+      "whyItWorks": "Specific resource (12-month calendar, 48 ideas), concrete value that marketing managers can judge (is 48 ideas useful?), fast access (30 seconds), no vague 'tips'",
+      "principles": ["specific-resource", "concrete-value", "fast-access", "no-filler"],
+      "outcome": "High opt-in rate because the resource is specific enough to evaluate (do I need a content calendar?), and 30 seconds feels frictionless",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: B2C SaaS — Problem-first framing",
+      "situation": {
+        "businessType": "consumer SaaS",
+        "stage": "launch",
+        "audience": "productivity enthusiasts in r/productivity",
+        "goal": "signups",
+        "platform": "Reddit",
+        "proofAvailable": "none"
+      },
+      "weakExample": "Check out our new productivity app!",
+      "strongExample": "Anyone else have 6 to-do apps and still forget half their tasks? Built this to consolidate reminders from email, Slack, and calendar into one feed. Free tier covers 3 sources.",
+      "whyItWorks": "Relatable problem (tool sprawl), builder authenticity (built this), specific use case (email, Slack, calendar), concrete free tier (3 sources), question engages Reddit lurkers",
+      "principles": ["problem-framing", "builder-authenticity", "specific-use-case", "engagement-hook"],
+      "outcome": "Positive reception because the problem is familiar to productivity enthusiasts, the builder story feels genuine, and the free tier is clear",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Ecommerce with UGC — Customer photo as proof",
+      "situation": {
+        "businessType": "ecommerce",
+        "stage": "growth",
+        "audience": "outdoor enthusiasts",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "customer photos (UGC)"
+      },
+      "weakExample": "Studio product shot with 'Buy now' text",
+      "strongExample": "Customer-submitted photo: backpack on a mountain trail, slightly muddy. Text: 'Still waterproof after 50+ hikes. Shop the [Brand] 40L.'",
+      "whyItWorks": "Real customer photo (not studio), concrete use (50+ hikes), proof of durability (muddy, still waterproof), matches outdoor audience's authenticity expectations",
+      "principles": ["ugc-proof", "concrete-use", "authenticity", "audience-match"],
+      "outcome": "High engagement because UGC feels more credible than studio shots for outdoor gear, and the use case (50+ hikes) signals quality",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Local event — Urgency with real deadline",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "community members in city",
+        "goal": "event registrations",
+        "platform": "Meta",
+        "proofAvailable": "past event photos"
+      },
+      "weakExample": "Join our event! Limited spots.",
+      "strongExample": "Annual [City] maker fair – last 20 vendor tables. Dec 15 deadline. Reserve yours.",
+      "whyItWorks": "Specific event (annual maker fair), real deadline (Dec 15), concrete scarcity (last 20 tables), local relevance ([City]), clear CTA (reserve)",
+      "principles": ["specific-event", "real-deadline", "concrete-scarcity", "local-relevance"],
+      "outcome": "Drives registrations because the deadline is real (not fake urgency), the scarcity is specific (20 tables), and it's an established annual event",
+      "sourceRef": null
+    },
+    {
+      "title": "Search: Low-intent query — Educational angle",
+      "situation": {
+        "businessType": "B2B service",
+        "stage": "growth",
+        "audience": "managers searching 'what is [tool type]'",
+        "goal": "awareness",
+        "platform": "Search",
+        "proofAvailable": "blog content"
+      },
+      "weakExample": "Headline: [Tool] – Try Free | Description: Sign up today.",
+      "strongExample": "Headline: What Is [Tool Type]? A 5-Min Guide | Description: Learn how [tool type] works, compare 3 top options, see real use cases. No signup required.",
+      "whyItWorks": "Matches educational query intent (what is), time commitment (5 min), no signup gate for early-stage research, provides comparison value (3 options), builds trust before the pitch",
+      "principles": ["intent-match", "educational-first", "no-gate", "trust-building"],
+      "outcome": "High engagement because the page answers the question (what is this), doesn't force a signup, and positions the brand as helpful, not pushy",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: AI tool — Feature demo, not hype",
+      "situation": {
+        "businessType": "B2B AI tool",
+        "stage": "growth",
+        "audience": "technical teams",
+        "goal": "signups",
+        "platform": "Meta",
+        "proofAvailable": "product screenshots"
+      },
+      "weakExample": "Revolutionary AI that changes everything.",
+      "strongExample": "API call → response in 200ms, structured JSON output. See the 3-line code example. Free tier: 10k requests/month.",
+      "whyItWorks": "Concrete performance (200ms), specific output format (structured JSON), tangible example (3-line code), clear free tier (10k requests), no hype, technical audience values specifics over claims",
+      "principles": ["concrete-spec", "specific-output", "tangible-example", "clear-tier"],
+      "outcome": "High developer engagement because the ad speaks their language (API, JSON, code example), and the free tier is generous enough to test",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: B2C app — Ask permission, not demand",
+      "situation": {
+        "businessType": "consumer app",
+        "stage": "launch",
+        "audience": "enthusiasts in relevant subreddit",
+        "goal": "awareness",
+        "platform": "Reddit",
+        "proofAvailable": "none"
+      },
+      "weakExample": "Download our app! [Direct link]",
+      "strongExample": "Hey [subreddit], built a [tool type] to solve [specific pain]. Not sure if self-promo is cool here, but if you're curious: [brief description]. Free, no ads. Happy to answer questions.",
+      "whyItWorks": "Respects community norms (asks permission), builder authenticity, names the problem it solves, invites questions (engagement), no hard sell, acknowledges self-promo stigma",
+      "principles": ["community-respect", "builder-authenticity", "problem-framing", "engagement-invite"],
+      "outcome": "Positive reception because it acknowledges Reddit's anti-ad culture, reads as a peer post, and invites conversation instead of pushing a link",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Agency — Before/after client result",
+      "situation": {
+        "businessType": "marketing agency",
+        "stage": "established",
+        "audience": "ecommerce brands",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "client case studies"
+      },
+      "weakExample": "We grow brands. Book a call.",
+      "strongExample": "This Shopify store went from $12k/month to $38k in 60 days (Meta ads + email). See the full breakdown. Free audit for DTC brands.",
+      "whyItWorks": "Specific before/after ($12k to $38k), time frame (60 days), tactics disclosed (Meta ads + email), audience match (DTC brands), offer that matches landing page (free audit)",
+      "principles": ["before-after", "concrete-timeline", "tactics-disclosed", "audience-match"],
+      "outcome": "Strong lead quality because ecommerce brands can judge relevance (is my revenue similar?), and the audit offer is low-friction",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Stories: Local gym — Urgency with real offer",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "neighborhood residents",
+        "goal": "trial signups",
+        "platform": "Meta",
+        "proofAvailable": "facility photos"
+      },
+      "weakExample": "Join today! Limited time offer.",
+      "strongExample": "7-day free pass, all classes included. 15 spots left this week. Claim yours: [link]",
+      "whyItWorks": "Specific trial (7-day, all classes), concrete scarcity (15 spots this week), clear CTA (claim), matches Stories' fast format, no fake countdown",
+      "principles": ["specific-offer", "concrete-scarcity", "clear-cta", "honest-urgency"],
+      "outcome": "Drives trials because the offer is specific (7 days, all classes), the scarcity feels real (15 spots), and it's frictionless (free pass)",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: B2B with no proof — Pain + solution framing",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "stage": "launch",
+        "audience": "operations managers",
+        "goal": "signups",
+        "platform": "Meta",
+        "proofAvailable": "none"
+      },
+      "weakExample": "Transform your operations. Sign up free.",
+      "strongExample": "Spending 10+ hours/week on manual reports? This tool auto-pulls data from 5 sources into one dashboard. Try it free – no credit card.",
+      "whyItWorks": "Specific pain (10+ hours/week on manual reports), concrete solution (auto-pulls from 5 sources), clear outcome (one dashboard), frictionless trial (no credit card), no invented metrics",
+      "principles": ["pain-framing", "concrete-solution", "clear-outcome", "frictionless-trial"],
+      "outcome": "High trial rate because the pain is specific (manual reports), the solution is clear (auto-pull from 5 sources), and no credit card removes signup friction",
+      "sourceRef": null
+    },
+    {
+      "title": "Search: Brand query — Reinforce trust",
+      "situation": {
+        "businessType": "consumer product",
+        "stage": "established",
+        "audience": "users searching '[Brand name]'",
+        "goal": "purchases",
+        "platform": "Search",
+        "proofAvailable": "reviews, awards"
+      },
+      "weakExample": "Headline: [Brand] | Description: Shop now.",
+      "strongExample": "Headline: [Brand] – 4.8★ from 12k Reviews | Description: Free shipping, 60-day returns. Shop the award-winning [product]. In stock.",
+      "whyItWorks": "Reinforces trust for brand searchers (4.8★ from 12k reviews), removes friction (free shipping, 60-day returns), confirms availability (in stock), matches brand query intent (they already know the brand)",
+      "principles": ["trust-reinforcement", "friction-removal", "availability-confirm", "intent-match"],
+      "outcome": "High conversion because brand searchers are already interested, and the ad confirms the brand is trustworthy (reviews), easy to buy from (free shipping, returns), and available (in stock)",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Ecommerce — Gift-giving angle",
+      "situation": {
+        "businessType": "ecommerce",
+        "stage": "growth",
+        "audience": "gift shoppers (seasonal)",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "product photos"
+      },
+      "weakExample": "Shop our holiday collection!",
+      "strongExample": "For the friend who has everything: [unique product]. Ships in 2 days, gift-wrapped. Order by Dec 18 for Xmas delivery.",
+      "whyItWorks": "Solves gift-shopper pain (friend who has everything), unique product angle, concrete shipping (2 days), real deadline (Dec 18 for Xmas), gift-wrap detail removes friction",
+      "principles": ["gift-angle", "unique-positioning", "concrete-shipping", "real-deadline"],
+      "outcome": "High seasonal conversion because it solves the hardest gift problem (unique for someone who has everything), and the deadline/shipping details build trust",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: B2B tool — Technical depth wins credibility",
+      "situation": {
+        "businessType": "B2B dev tool",
+        "stage": "growth",
+        "audience": "engineers in r/devops",
+        "goal": "signups",
+        "platform": "Reddit",
+        "proofAvailable": "product docs"
+      },
+      "weakExample": "Try our DevOps tool!",
+      "strongExample": "Wrote a Terraform provider that auto-scales Postgres replicas based on query latency (not just CPU). Open-sourced the core logic. MIT license. Hosted version adds secrets rotation. Free for <10 instances.",
+      "whyItWorks": "Technical specificity (Terraform, Postgres, query latency), open-source credibility (MIT license), distinguishes hosted vs OSS, clear free tier (<10 instances), no sales pitch, engineers respect technical depth",
+      "principles": ["technical-depth", "open-source-credibility", "clear-distinction", "engineer-tone"],
+      "outcome": "High engagement because technical communities value depth, open-source builds trust, and the free tier is specific enough to evaluate",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Local restaurant — Day-of-week hook",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "neighborhood residents",
+        "goal": "foot traffic",
+        "platform": "Meta",
+        "proofAvailable": "food photos"
+      },
+      "weakExample": "Great food every day!",
+      "strongExample": "Taco Tuesday: 3 tacos + a margarita for $15. 5–9pm only. [Address]",
+      "whyItWorks": "Specific day hook (Taco Tuesday), concrete deal (3 tacos + margarita $15), limited time (5–9pm), clear location (address), matches local restaurant promotion patterns",
+      "principles": ["day-hook", "concrete-deal", "limited-time", "clear-location"],
+      "outcome": "Drives foot traffic because the offer is specific (Tuesday, $15 combo), the time window creates urgency (5–9pm), and locals know the routine",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Stories: B2C app — 3-second value prop",
+      "situation": {
+        "businessType": "consumer app",
+        "stage": "growth",
+        "audience": "busy professionals",
+        "goal": "app installs",
+        "platform": "Meta",
+        "proofAvailable": "app screenshots"
+      },
+      "weakExample": "Download our app to manage your life!",
+      "strongExample": "0:00 – Text: 'Scan receipt.' 0:01 – Hand holding phone scanning. 0:02 – 'Expense auto-added to your budget.' 0:03 – 'Free. Install now.'",
+      "whyItWorks": "Value prop in 3 seconds (scan receipt → auto-add to budget), visual demo (hand scanning), concrete benefit (auto-added), fast format matches Stories, no intro waste",
+      "principles": ["3-second-hook", "visual-demo", "concrete-benefit", "fast-format"],
+      "outcome": "High install rate because busy professionals see the value instantly (auto-add expenses), the demo is fast, and the offer is frictionless (free)",
+      "sourceRef": null
+    },
+    {
+      "title": "Search: Comparison query — Head-to-head honesty",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "stage": "growth",
+        "audience": "managers searching '[your tool] vs [competitor]'",
+        "goal": "signups",
+        "platform": "Search",
+        "proofAvailable": "product comparison"
+      },
+      "weakExample": "Headline: Try [Your Tool] | Description: Better than [competitor].",
+      "strongExample": "Headline: [Your Tool] vs [Competitor]: Side-by-Side | Description: Compare features, pricing, integrations. We win on [strength], they win on [their strength]. Start free trial.",
+      "whyItWorks": "Matches comparison query intent, honest about trade-offs (we win here, they win there), lets searchers decide, builds trust by not claiming total superiority, clear CTA (free trial)",
+      "principles": ["comparison-match", "honest-trade-offs", "trust-building", "clear-cta"],
+      "outcome": "High conversion because comparison searchers value honesty, and acknowledging the competitor's strength makes your strengths more credible",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Ecommerce — Customer outcome, not product feature",
+      "situation": {
+        "businessType": "ecommerce",
+        "stage": "growth",
+        "audience": "home cooks",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "customer reviews"
+      },
+      "weakExample": "High-quality [kitchen tool]. Buy now.",
+      "strongExample": "Customers: 'I finally stopped burning garlic.' This [tool] keeps an even, low simmer. 4.7★ from 2,300 cooks. Shop.",
+      "whyItWorks": "Customer outcome (stopped burning garlic), specific benefit (even, low simmer), social proof (4.7★ from 2,300), relatable pain (burning garlic) instead of product specs",
+      "principles": ["customer-outcome", "specific-benefit", "social-proof", "relatable-pain"],
+      "outcome": "High engagement because home cooks identify with the pain (burning garlic), the outcome is concrete (even simmer), and the reviews validate it",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: Consumer SaaS — Test results as proof",
+      "situation": {
+        "businessType": "consumer SaaS",
+        "stage": "growth",
+        "audience": "productivity enthusiasts in r/productivity",
+        "goal": "signups",
+        "platform": "Reddit",
+        "proofAvailable": "none (new feature)"
+      },
+      "weakExample": "Our app is the fastest.",
+      "strongExample": "Benchmarked 5 to-do apps (Todoist, Things, TickTick, Any.do, ours). Average sync time: theirs 2.1s, ours 0.4s. Here's the test script (GitHub). Feedback welcome.",
+      "whyItWorks": "Transparent test (5 apps, named), concrete metric (sync time), open methodology (GitHub script), invites feedback (community engagement), no hype",
+      "principles": ["transparent-test", "concrete-metric", "open-methodology", "feedback-invite"],
+      "outcome": "High credibility because Redditors can verify the test (GitHub script), the metric is specific (sync time), and naming competitors shows confidence",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: B2B SaaS — Free tool as top-of-funnel",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "stage": "growth",
+        "audience": "marketers",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "none"
+      },
+      "weakExample": "Sign up for our platform.",
+      "strongExample": "Free headline analyzer: paste your draft, get a readability score + 3 improvement suggestions in 10 seconds. No signup, no limit.",
+      "whyItWorks": "Specific tool (headline analyzer), concrete output (score + 3 suggestions), fast (10 seconds), frictionless (no signup, no limit), builds goodwill before the platform pitch",
+      "principles": ["specific-tool", "concrete-output", "fast-access", "frictionless"],
+      "outcome": "High engagement because the tool solves an immediate need (better headlines), no signup removes friction, and it builds trust with the brand",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Stories: Local gym — Member transformation",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "neighborhood residents",
+        "goal": "trial signups",
+        "platform": "Meta",
+        "proofAvailable": "member testimonials"
+      },
+      "weakExample": "Join our gym today!",
+      "strongExample": "0:00 – Member photo. 0:01 – Text: 'Sarah: 6 months, 25 lbs.' 0:03 – 'What's your goal? Free week trial.' 0:05 – '[Gym name + address].'",
+      "whyItWorks": "Real member (Sarah), concrete result (6 months, 25 lbs), question engages viewer (what's your goal?), clear offer (free week), fast Stories format, local credibility",
+      "principles": ["real-member", "concrete-result", "engagement-question", "clear-offer"],
+      "outcome": "Drives trials because the transformation is specific (6 months, 25 lbs), the question engages (what's your goal?), and the offer is frictionless (free week)",
+      "sourceRef": null
+    },
+    {
+      "title": "Search: Problem query — Solution-first headline",
+      "situation": {
+        "businessType": "B2B service",
+        "stage": "growth",
+        "audience": "managers searching 'how to [solve problem]'",
+        "goal": "leads",
+        "platform": "Search",
+        "proofAvailable": "blog content"
+      },
+      "weakExample": "Headline: [Company Name] | Description: We can help.",
+      "strongExample": "Headline: How to [Solve Problem] in 3 Steps | Description: Step-by-step guide + free checklist. Used by 1,200+ teams. No signup required.",
+      "whyItWorks": "Matches problem query (how to), clear structure (3 steps), free resource (checklist), social proof (1,200+ teams), no signup gate for top-of-funnel, builds trust",
+      "principles": ["problem-match", "clear-structure", "free-resource", "trust-building"],
+      "outcome": "High engagement because the page solves the problem (how to), the checklist adds value, and no signup gate builds goodwill",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Agency — Niche positioning",
+      "situation": {
+        "businessType": "marketing agency",
+        "stage": "established",
+        "audience": "dental practices",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "client case studies"
+      },
+      "weakExample": "Marketing for all industries.",
+      "strongExample": "We only work with dental practices. 18 clients, avg 32% more new-patient bookings in 90 days (Google + Meta). Free practice audit.",
+      "whyItWorks": "Niche credibility (only dental), specific client count (18), concrete result (32% more bookings in 90 days), tactics disclosed (Google + Meta), audience match (dental practices), clear offer (free audit)",
+      "principles": ["niche-positioning", "specific-client-count", "concrete-result", "audience-match"],
+      "outcome": "Strong lead quality because dental practices value niche expertise, the result is specific (32% more bookings), and the audit offer is relevant",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: AI tool — Failure story builds trust",
+      "situation": {
+        "businessType": "B2B AI tool",
+        "stage": "growth",
+        "audience": "developers in r/MachineLearning",
+        "goal": "awareness",
+        "platform": "Reddit",
+        "proofAvailable": "product demos"
+      },
+      "weakExample": "Our AI never fails!",
+      "strongExample": "Spent $4k on GPT-4 API calls debugging a RAG pipeline before realizing our chunking strategy was the problem, not the model. Built this tool to surface chunking issues before you spend a dollar. Open beta, free tier.",
+      "whyItWorks": "Failure story (spent $4k, learned the hard way), specific problem (chunking, not the model), builder credibility (learned from mistakes), clear value (surface issues early), no hype",
+      "principles": ["failure-story", "specific-problem", "builder-credibility", "honest-value"],
+      "outcome": "High engagement because developers relate to expensive debugging, the failure story builds trust, and the tool solves a real pain",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Local event — Community benefit angle",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "community members in city",
+        "goal": "event registrations",
+        "platform": "Meta",
+        "proofAvailable": "past event photos"
+      },
+      "weakExample": "Support local! Register today.",
+      "strongExample": "Annual [City] food drive – every $10 ticket funds 30 meals for [Local Org]. Last year: 2,400 meals. Dec 10, [Venue]. Register.",
+      "whyItWorks": "Specific event (annual food drive), concrete impact ($10 → 30 meals), social proof (last year: 2,400 meals), local org credibility, real date/venue, community benefit clear",
+      "principles": ["specific-impact", "concrete-benefit", "social-proof", "community-angle"],
+      "outcome": "Drives registrations because the impact is tangible (30 meals per ticket), the event has local credibility (annual, 2,400 meals last year), and the benefit is clear",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Reels: Ecommerce — Product in action, no intro",
+      "situation": {
+        "businessType": "ecommerce",
+        "stage": "growth",
+        "audience": "outdoor enthusiasts",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "product demo video"
+      },
+      "weakExample": "5-second brand logo intro, product at 0:08",
+      "strongExample": "0:00 – Hand setting up [product] on a rainy trail. 0:03 – 'Still dry inside.' 0:06 – Close-up of water beading off. 0:08 – 'Shop the [product].'",
+      "whyItWorks": "No intro (product action at 0:00), real use case (rainy trail), concrete proof (water beading), fast demo (dry inside by 0:03), Reels' fast format, no wasted seconds",
+      "principles": ["no-intro", "real-use-case", "concrete-proof", "fast-demo"],
+      "outcome": "High engagement because outdoor enthusiasts see the proof instantly (water beading), the use case is real (rainy trail), and no intro respects Reels' scroll speed",
+      "sourceRef": null
+    },
+    {
+      "title": "Search: Local service query — Google Business Profile optimization",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "neighborhood residents searching '[service] near me'",
+        "goal": "calls",
+        "platform": "Search",
+        "proofAvailable": "reviews, photos"
+      },
+      "weakExample": "Headline: [Company Name] | Description: Call us!",
+      "strongExample": "Headline: [Service] – 4.9★, Same-Day Appointments | Description: Family-owned since '95. 180+ reviews. Open Sat 8–5. Click to call.",
+      "whyItWorks": "Matches local query (near me), trust signals (4.9★, 180+ reviews, since '95), convenience (same-day, Sat hours), clear CTA (click to call), optimizes for Google Business Profile ranking",
+      "principles": ["local-match", "trust-signals", "convenience", "clear-cta"],
+      "outcome": "High call volume because local searchers value trust (reviews, since '95), convenience (same-day, Sat hours), and the CTA is frictionless (click to call)",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: B2C app — Niche audience hook",
+      "situation": {
+        "businessType": "consumer app",
+        "stage": "launch",
+        "audience": "runners",
+        "goal": "app installs",
+        "platform": "Meta",
+        "proofAvailable": "none"
+      },
+      "weakExample": "Track your workouts!",
+      "strongExample": "For runners who hate syncing 3 apps after every run: auto-sync Strava, Garmin, Apple Health in one tap. Free for 2 devices.",
+      "whyItWorks": "Niche audience (runners), specific pain (syncing 3 apps), concrete solution (auto-sync in one tap), clear free tier (2 devices), matches runner frustrations",
+      "principles": ["niche-audience", "specific-pain", "concrete-solution", "clear-tier"],
+      "outcome": "High install rate among runners because the pain is specific (syncing 3 apps), the solution is clear (auto-sync), and the free tier is relevant (2 devices)",
+      "sourceRef": null
+    },
+    {
+      "title": "Reddit: Local business — Transparent pricing wins trust",
+      "situation": {
+        "businessType": "local service",
+        "stage": "established",
+        "audience": "neighborhood residents in r/[city]",
+        "goal": "calls",
+        "platform": "Reddit",
+        "proofAvailable": "none"
+      },
+      "weakExample": "Call for a quote!",
+      "strongExample": "[Neighborhood] resident here. Run a small [service] business. Standard job: $X–$Y (depends on [factor]). No hidden fees, no upsells. Book online or call. Happy to answer pricing questions.",
+      "whyItWorks": "Local credibility (neighborhood resident), transparent pricing ($ range, factor disclosed), no hidden fees commitment, invites questions (engagement), Redditors value transparency",
+      "principles": ["local-credibility", "transparent-pricing", "no-hidden-fees", "engagement-invite"],
+      "outcome": "Positive reception because Redditors distrust vague pricing, naming the range upfront builds trust, and local credibility (resident) reduces self-promo stigma",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: B2B SaaS — Integration as differentiator",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "stage": "growth",
+        "audience": "operations managers",
+        "goal": "signups",
+        "platform": "Meta",
+        "proofAvailable": "product screenshots"
+      },
+      "weakExample": "All-in-one platform!",
+      "strongExample": "Syncs with Slack, Salesforce, HubSpot, Jira, and Asana. No manual exports. 2-min setup. Free for teams under 10.",
+      "whyItWorks": "Specific integrations (5 named tools), clear benefit (no manual exports), fast setup (2 min), concrete free tier (teams under 10), ops managers value integration lists",
+      "principles": ["specific-integrations", "clear-benefit", "fast-setup", "concrete-tier"],
+      "outcome": "High trial rate because ops managers can judge relevance (do we use those tools?), and the free tier (teams under 10) lets small teams test it",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Stories: Ecommerce — Limited drop urgency",
+      "situation": {
+        "businessType": "ecommerce",
+        "stage": "growth",
+        "audience": "streetwear enthusiasts",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "product photos"
+      },
+      "weakExample": "New drop coming soon!",
+      "strongExample": "0:00 – Product shot. 0:01 – 'Limited drop: 50 units.' 0:03 – 'Friday 12pm EST. Set a reminder.' 0:05 – '[Brand name].'",
+      "whyItWorks": "Concrete scarcity (50 units), real drop time (Friday 12pm EST), clear CTA (set a reminder), matches streetwear drop culture, fast Stories format, no fake urgency",
+      "principles": ["concrete-scarcity", "real-drop-time", "clear-cta", "culture-match"],
+      "outcome": "Drives anticipation and sales because limited drops are part of streetwear culture, the scarcity is real (50 units), and the reminder CTA builds pre-launch intent",
+      "sourceRef": null
+    },
+    {
+      "title": "Search: Competitor brand query — Interception with honesty",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "stage": "growth",
+        "audience": "managers searching '[competitor brand]'",
+        "goal": "awareness",
+        "platform": "Search",
+        "proofAvailable": "product comparison"
+      },
+      "weakExample": "Headline: Try [Your Tool] Instead | Description: Better than [competitor].",
+      "strongExample": "Headline: Switching from [Competitor]? Compare First | Description: We're 30% cheaper, they have more integrations. See the full comparison + migration guide. Free trial.",
+      "whyItWorks": "Respects competitor brand search (compare first, not just switch), honest trade-off (cheaper vs more integrations), migration guide removes switching friction, builds trust by not claiming total superiority",
+      "principles": ["comparison-first", "honest-trade-off", "migration-guide", "trust-building"],
+      "outcome": "High engagement because competitor-brand searchers value honesty (we're cheaper, they have more integrations), and the migration guide shows switching is feasible",
+      "sourceRef": null
+    },
+    {
+      "title": "Meta Feed: Agency — Process transparency",
+      "situation": {
+        "businessType": "marketing agency",
+        "stage": "established",
+        "audience": "small business owners",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "none"
+      },
+      "weakExample": "We'll handle your marketing!",
+      "strongExample": "Month 1: audit + strategy. Month 2–3: test 3 ad angles on Meta. Month 4: scale the winner. 90-day minimum, cancel anytime after. Free strategy call.",
+      "whyItWorks": "Transparent process (month-by-month), concrete approach (test 3 angles, scale winner), clear commitment (90-day minimum), flexible cancellation (anytime after), builds trust through clarity",
+      "principles": ["process-transparency", "concrete-approach", "clear-commitment", "trust-building"],
+      "outcome": "Strong lead quality because small business owners value transparency (what happens each month), and the 90-day minimum feels reasonable (not locked in forever)",
+      "sourceRef": null
+    }
+  ]
+}

@@ -23,6 +23,7 @@
     "test:integration:ci": "NODE_ENV=test vitest run --config vitest.integration.config.ts --reporter=default --reporter=json --outputFile.json=test-reports/integration.json && node scripts/assert-test-report.mjs test-reports/integration.json packages/adapters/src/postgres/postgres.integration.test.ts packages/adapters/src/postgres/ownership.integration.test.ts packages/adapters/src/postgres/self-memory.integration.test.ts packages/adapters/src/redis/redis-streams.integration.test.ts packages/adapters/src/stack.integration.test.ts apps/memory-api/src/api.integration.test.ts apps/memory-jobs/src/jobs/decay.integration.test.ts apps/memory-jobs/src/jobs/m2.integration.test.ts",
     "migrate": "npm run build && node packages/adapters/dist/postgres/migrate-cli.js",
     "seed": "npm run build && node apps/memory-ingestor/dist/seed-cli.js",
+    "seed:creative-cases": "npm run build && node apps/memory-api/dist/creative-case-seed-cli.js",
     "search": "npm run build && node apps/memory-api/dist/search-cli.js",
     "dev:api": "tsx watch apps/memory-api/src/index.ts",
     "dev:ingestor": "tsx watch apps/memory-ingestor/src/index.ts",
