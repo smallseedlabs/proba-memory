@@ -1,0 +1,472 @@
+{
+  "schema": "proba.creative-cases/v1",
+  "version": "2026-12-03.b2b-ai-sources",
+  "description": "Sourced B2B / AI / consulting creative cases from LinkedIn Marketing Solutions, agency-published Meta cases, practitioner guidance, and observed ads. Provenance is the first tag of strongExample and outcome: verified_case (platform-published outcome), agency_reported_case (outcome reported by the agency that ran it), observed_ad (no outcome, longevity at most), practitioner_guidance (no outcome). Outcomes appear only when the source states them.",
+  "cases": [
+    {
+      "title": "LinkedIn: Jasper (AI platform) — thought-leader voices plus a practical guide",
+      "situation": {
+        "businessType": "AI software platform",
+        "audience": "marketing decision-makers at enterprise and mid-market accounts (US, UK, Canada)",
+        "goal": "qualified leads and demo requests",
+        "platform": "LinkedIn",
+        "proofAvailable": "brand and customer proof"
+      },
+      "strongExample": "[verified_case] Source: https://business.linkedin.com/marketing-solutions/case-studies/jasper-full-funnel-rebrand\nHook: Leadership perspectives on AI and agent-driven workflows delivered as Thought Leader Ads from the CEO and CMO, not a product pitch\nAngle: Build credibility first, then convert: transparent 'how our AI uses your brand context' carousel, then practical guides as the offer\nHeadline: Not published\nPrimary text pattern: Authority voice first; show how the AI works; close with a practical guide (AI-driven search optimization guide, scalable content pipeline ebook) as the conversion asset\nCTA: Document Ads offering a guide",
+      "whyItWorks": "For an AI product the buyer's doubt is 'how does it actually work and can I trust it'. Jasper answered that with named leaders and a transparent explanation, then offered something useful to take away instead of a hard demo ask.",
+      "principles": [
+        "trust-before-ask",
+        "show-how-it-works",
+        "useful-asset-offer",
+        "authority-voice",
+        "b2b-ai"
+      ],
+      "outcome": "[verified_case] Published by LinkedIn: 226% increase in qualified leads, cost per lead down 40% to $122, demo requests up 14%, 6.3M impressions (full-funnel rebrand campaign; budget split 40% awareness, 30% consideration, 30% lead gen).",
+      "sourceRef": "https://business.linkedin.com/marketing-solutions/case-studies/jasper-full-funnel-rebrand"
+    },
+    {
+      "title": "LinkedIn: UiPath — retarget interested visitors with a choice of next step",
+      "situation": {
+        "businessType": "enterprise automation software (RPA)",
+        "audience": "website visitors who showed interest but had not converted",
+        "goal": "leads",
+        "platform": "LinkedIn",
+        "proofAvailable": "existing site traffic"
+      },
+      "strongExample": "[verified_case] Source: https://business.linkedin.com/marketing-solutions/case-studies/uipath\nHook: A message from a named representative inside LinkedIn Messaging, aimed at people who already visited\nAngle: Let the reader pick their own next step: explore research, learn about solutions, try the platform, or talk to sales\nHeadline: Not published (Conversation Ad)\nPrimary text pattern: Personal message tone from a UiPath representative; 2-4 customisable call-to-action buttons covering different levels of readiness\nCTA: Customisable CTAs: explore RPA research / find out more / try the platform / contact sales",
+      "whyItWorks": "Visitors differ in readiness. Offering a ladder of low-commitment to high-commitment actions in one ad meets each person where they are, and the message format feels like a person writing, not a banner.",
+      "principles": [
+        "choice-of-cta",
+        "retargeting",
+        "personal-tone",
+        "readiness-ladder",
+        "b2b-ai"
+      ],
+      "outcome": "[verified_case] Published by LinkedIn: click-through rate to landing pages up 25%; leads generated at a rate of 67% (as reported by the source).",
+      "sourceRef": "https://business.linkedin.com/marketing-solutions/case-studies/uipath"
+    },
+    {
+      "title": "LinkedIn: Lucid Software — video up top, ABM retargeting below",
+      "situation": {
+        "businessType": "B2B visual collaboration software",
+        "audience": "senior decision-makers at large enterprise accounts",
+        "goal": "lead-gen completion",
+        "platform": "LinkedIn",
+        "proofAvailable": "video and gated content"
+      },
+      "strongExample": "[verified_case] Source: https://www.casestudies.com/company/linkedin-marketing-solutions/case-study/how-lucid-software-increased-their-lead-gen-completion-rate-by-120-yoy-using-a-full-funnel-brand-to-demand-strategy\nHook: Video at the top of the funnel to earn attention from senior buyers\nAngle: Brand-to-demand: video exposure first, then account-based retargeting to gated content\nHeadline: Not published\nPrimary text pattern: Video story for awareness; follow-up ads to the same accounts offering gated content; rigorous testing\nCTA: Gated content / lead-gen form",
+      "whyItWorks": "Warm the audience with something watchable, then ask. Conversions on the gated offer rose for people who had seen the video first.",
+      "principles": [
+        "sequence-awareness-then-offer",
+        "video-first",
+        "retargeting",
+        "gated-asset",
+        "b2b"
+      ],
+      "outcome": "[verified_case] As summarised by CaseStudies.com from LinkedIn Marketing Solutions: lead-gen completion rate up 120%, cost per lead down 72% year on year, Conversation Ad cost per lead down 48.4% in five months; LinkedIn video exposure delivered notably higher conversions to gated content.",
+      "sourceRef": "https://www.casestudies.com/company/linkedin-marketing-solutions/case-study/how-lucid-software-increased-their-lead-gen-completion-rate-by-120-yoy-using-a-full-funnel-brand-to-demand-strategy"
+    },
+    {
+      "title": "LinkedIn: Webflow — content downloads beat product-release ads for enterprise",
+      "situation": {
+        "businessType": "B2B software platform moving up-market",
+        "audience": "enterprise decision-makers by persona",
+        "goal": "pipeline and MQLs",
+        "platform": "LinkedIn",
+        "proofAvailable": "product plus content library"
+      },
+      "strongExample": "[verified_case] Source: https://business.linkedin.com/advertise/customer-stories/webflow\nHook: Offer something to download that a specific enterprise persona wants\nAngle: Learn which message works per persona from campaign data, then double down\nHeadline: Not published\nPrimary text pattern: Persona-specific messaging; content-download offers rather than product-release announcements; Lead Gen forms and Conversation Ads to capture demand\nCTA: Download content / lead gen form",
+      "whyItWorks": "Enterprise buyers respond to usefulness, not announcements. The learning also shows the method: compare messages per persona and fund what wins.",
+      "principles": [
+        "content-over-announcement",
+        "persona-specific",
+        "test-and-double-down",
+        "b2b"
+      ],
+      "outcome": "[verified_case] Published by LinkedIn: ads promoting content downloads to enterprise audiences significantly outperformed those promoting product releases; 425% year-over-year increase in MQLs, 200% increase in sales accepted opportunities in Q4, 71% year-over-year revenue growth (company-wide result in the same story).",
+      "sourceRef": "https://business.linkedin.com/advertise/customer-stories/webflow"
+    },
+    {
+      "title": "LinkedIn: Grant Thornton Bharat LearninGT — tighten who the ad is for",
+      "situation": {
+        "businessType": "professional-services upskilling arm of a consulting firm",
+        "audience": "accounting and finance professionals with up to three years of experience",
+        "goal": "qualified leads",
+        "platform": "LinkedIn",
+        "proofAvailable": "course catalogue"
+      },
+      "strongExample": "[verified_case] Source: https://business.linkedin.com/marketing-solutions/case-studies/grant-thornton\nHook: Speak to a precisely defined person (early-career finance professional) instead of the whole function\nAngle: Narrow the audience to the real ideal customer profile using skills and seniority; show unique value proposition with people imagery\nHeadline: Not published\nPrimary text pattern: Creative that states the unique value proposition and shows people to build trust\nCTA: Not published",
+      "whyItWorks": "Targeting the whole function pulled irrelevant leads and raised cost per lead. Matching the ad (and audience) to the specific buyer was the biggest lever.",
+      "principles": [
+        "specific-audience-callout",
+        "icp-match",
+        "test-and-learn",
+        "services-b2b"
+      ],
+      "outcome": "[verified_case] Published by LinkedIn: 15-20% more qualified leads, 20% lower cost per lead, 3X improvement in lead conversion rate, 6X growth in LinkedIn Ads investment over three years.",
+      "sourceRef": "https://business.linkedin.com/marketing-solutions/case-studies/grant-thornton"
+    },
+    {
+      "title": "LinkedIn: Deloitte — live, two-way thought leadership",
+      "situation": {
+        "businessType": "professional services firm",
+        "audience": "senior professionals following an industry event conversation",
+        "goal": "engagement with a flagship report",
+        "platform": "LinkedIn",
+        "proofAvailable": "annual research report"
+      },
+      "strongExample": "[verified_case] Source: https://www.casestudies.com/company/linkedin-marketing-solutions/case-study/deloitte-unleashes-the-power-of-real-time-thought-leadership-for-deeper-connections\nHook: Put the experts in a live conversation about the report instead of just publishing it\nAngle: Interactive, real-time thought leadership to break through a crowded conversation\nHeadline: Not published\nPrimary text pattern: Live video discussion promoted to professionals, repurposed footage afterwards to reach new audiences\nCTA: Watch / join the live stream",
+      "whyItWorks": "A services firm sells expertise; letting people hear it and respond demonstrates it better than a description of it.",
+      "principles": [
+        "show-expertise",
+        "interactive",
+        "repurpose-content",
+        "services-b2b"
+      ],
+      "outcome": "[verified_case] As summarised by CaseStudies.com from LinkedIn Marketing Solutions: 80% of the 1,000 members who tuned in at the first minute stayed through the stream; click-through 57% above category benchmarks; engagement 69% higher.",
+      "sourceRef": "https://www.casestudies.com/company/linkedin-marketing-solutions/case-study/deloitte-unleashes-the-power-of-real-time-thought-leadership-for-deeper-connections"
+    },
+    {
+      "title": "LinkedIn: PwC Switzerland — one message and landing page per industry",
+      "situation": {
+        "businessType": "professional services (customer transformation)",
+        "audience": "decision-makers in five priority industries",
+        "goal": "engagement and lead quality",
+        "platform": "LinkedIn",
+        "proofAvailable": "client case studies"
+      },
+      "strongExample": "[verified_case] Source: https://www.casestudies.com/company/linkedin-marketing-solutions/case-study/how-pwc-switzerland-used-industry-focused-targeting-to-boost-engagement\nHook: Industry-specific message plus a client case study in the same industry\nAngle: Move from broad awareness to granular industry segments with tailored landing pages\nHeadline: Not published\nPrimary text pattern: Per-industry messaging, client case studies, Messaging Ads, sponsored content, retargeting, industry-specific landing pages\nCTA: Industry-specific landing page",
+      "whyItWorks": "Buyers recognise their own sector. A matching message and a matching landing page reduce drop-off between ad and page.",
+      "principles": [
+        "segment-specific-message",
+        "message-match-landing-page",
+        "case-study-proof",
+        "services-b2b"
+      ],
+      "outcome": "[verified_case] As summarised by CaseStudies.com from LinkedIn Marketing Solutions: CTR up 11% (above benchmark), engagement up 135%, bounce rate down 13%, time on page up 16%.",
+      "sourceRef": "https://www.casestudies.com/company/linkedin-marketing-solutions/case-study/how-pwc-switzerland-used-industry-focused-targeting-to-boost-engagement"
+    },
+    {
+      "title": "LinkedIn: EY Canada — put the insight in the feed, not behind a click",
+      "situation": {
+        "businessType": "professional services firm",
+        "audience": "LinkedIn members interested in corporate-responsibility content",
+        "goal": "follower growth and awareness",
+        "platform": "LinkedIn",
+        "proofAvailable": "existing thought-leadership report"
+      },
+      "strongExample": "[verified_case] Source: https://business.linkedin.com/marketing-solutions/case-studies/ey-canada-cuts\nHook: Document Ads that let the reader flip through the report inside LinkedIn\nAngle: Lower the barrier: give people the insight directly instead of making them click through to a website\nHeadline: Not published\nPrimary text pattern: Title card test variants on existing thought leadership converted to document format\nCTA: Follow / read",
+      "whyItWorks": "Reducing the effort to get the value (no click-through wall) raised response and let the team A/B test the title card cheaply.",
+      "principles": [
+        "lower-friction",
+        "document-ad",
+        "ab-test-title-card",
+        "services-b2b"
+      ],
+      "outcome": "[verified_case] Published by LinkedIn: cost per follow down 50%; 10x faster speed to market for content because existing thought leadership was reused.",
+      "sourceRef": "https://business.linkedin.com/marketing-solutions/case-studies/ey-canada-cuts"
+    },
+    {
+      "title": "LinkedIn: Freshworks — 15-30 second video for a defined buyer profile",
+      "situation": {
+        "businessType": "AI-enabled service software",
+        "audience": "ideal customer profile in the US via title-based targeting",
+        "goal": "brand awareness feeding conversion",
+        "platform": "LinkedIn",
+        "proofAvailable": "existing video ads"
+      },
+      "strongExample": "[verified_case] Source: https://business.linkedin.com/marketing-solutions/case-studies/freshworks-ctv\nHook: Storytelling plus data-driven insight in short video\nAngle: Repurpose winning video formula for lean-back viewing and test lengths\nHeadline: Not published\nPrimary text pattern: 15-30 second story-with-data videos, localised messaging\nCTA: Not published",
+      "whyItWorks": "Keep it short and aimed at a defined profile; the learning is the length that held attention.",
+      "principles": [
+        "short-video",
+        "icp-targeting",
+        "test-and-learn",
+        "b2b"
+      ],
+      "outcome": "[verified_case] Published by LinkedIn: 1.5M impressions, 500k+ targeted reach, 60% of viewers fit the ideal customer profile; 15-30 second ads were optimal for view-through rate.",
+      "sourceRef": "https://business.linkedin.com/marketing-solutions/case-studies/freshworks-ctv"
+    },
+    {
+      "title": "Meta: Belfry (security-guard software) — demo offer, size qualifier in the copy, product UI video",
+      "situation": {
+        "businessType": "B2B vertical software",
+        "audience": "owners, CEOs and operations leaders at private security companies with ten or more officers",
+        "goal": "demo bookings",
+        "platform": "Meta",
+        "proofAvailable": "product UI, testimonials, a pay guide lead magnet"
+      },
+      "strongExample": "[agency_reported_case] Source: https://www.jumpstartroi.com/case-studies/belfry-software\nHook: Target a niche buyer on Meta with the offer they need (product demo) and a lead magnet (Officer Pay Guide)\nAngle: Qualify in the ad itself with company-size language, then optimise to real form submissions\nHeadline: Not published\nPrimary text pattern: Company-size qualifying language added to ad copy; product UI videos, explainer and customer testimonial videos on a continuous test cycle; warm retargeting\nCTA: Book a demo / get the pay guide",
+      "whyItWorks": "Naming who the product is for in the copy screens out poor leads, and tracking true submissions let Meta optimise to the right outcome. The offer is concrete (a demo, a guide), not a company description.",
+      "principles": [
+        "audience-qualifier-in-copy",
+        "concrete-offer",
+        "creative-testing",
+        "proper-conversion-tracking",
+        "b2b"
+      ],
+      "outcome": "[agency_reported_case] Reported by the agency that ran it (Jumpstart ROI), not Meta: 2.3x monthly demo requests at roughly half the cost per lead; launch month 93 leads at $38.08, later months around 217 leads a month at $18.78; 1,371 leads at a $23.08 average from launch through April 2026.",
+      "sourceRef": "https://www.jumpstartroi.com/case-studies/belfry-software"
+    },
+    {
+      "title": "Meta: B2B SaaS full funnel — video, a vendor-comparison guide, then a live demo",
+      "situation": {
+        "businessType": "B2B SaaS (low contract value)",
+        "audience": "operators matching job titles and business-owner interests, plus 1% lookalikes",
+        "goal": "qualified leads at low cost",
+        "platform": "Meta",
+        "proofAvailable": "video, eBook, demo"
+      },
+      "strongExample": "[agency_reported_case] Source: https://www.bayleafdigital.com/case-study/full-funnel-meta-rebuilds-low-acv-b2b-saas/\nHook: Three distinct offers for three levels of readiness: watch, get a selection guide, book a live demo\nAngle: Progressive qualification instead of dumping raw volume on sales\nHeadline: Not published\nPrimary text pattern: Video awareness; gated vendor-comparison eBook for people weighing platforms; 'Book a Live Demo' for in-market buyers\nCTA: Download the guide / Book a live demo",
+      "whyItWorks": "Different offers for different readiness stages keep the ask proportionate. A comparison guide fits the moment a buyer is evaluating options.",
+      "principles": [
+        "readiness-ladder",
+        "useful-asset-offer",
+        "progressive-qualification",
+        "b2b-saas"
+      ],
+      "outcome": "[agency_reported_case] Reported by the agency (Bayleaf Digital), not Meta, for a 60-day window in 2026: 270 leads, 209 qualified, cost per qualified lead $15 vs $363 on the prior platform; guide downloads at $6.51 per lead; demo requests at $10 per lead.",
+      "sourceRef": "https://www.bayleafdigital.com/case-study/full-funnel-meta-rebuilds-low-acv-b2b-saas/"
+    },
+    {
+      "title": "Meta: Custom software development company — decision-maker targeting with expertise and success stories",
+      "situation": {
+        "businessType": "custom software development services",
+        "audience": "CEOs, CTOs and business owners needing custom software",
+        "goal": "B2B lead generation",
+        "platform": "Meta",
+        "proofAvailable": "success stories and technical capability"
+      },
+      "strongExample": "[agency_reported_case] Source: https://turbofuel.co/b2b-software-leads/\nHook: Static and video creatives that show expertise and success stories to build trust with decision-makers\nAngle: Authority through proof for a services buyer, with daily optimisation of targeting, creative and budget\nHeadline: Not published\nPrimary text pattern: Expertise and technological capability highlighted with success stories; lead form; fast hand-off to sales\nCTA: Lead form",
+      "whyItWorks": "A services buyer needs to believe you have done this before; proof and capability in the creative, plus quick follow-up, is the mechanism.",
+      "principles": [
+        "proof-for-services",
+        "decision-maker-targeting",
+        "fast-follow-up",
+        "services-b2b"
+      ],
+      "outcome": "[agency_reported_case] Reported by the agency (TurboFuel), not Meta, Aug-Dec 2023: about $8,816 spend, 106 leads, about $80 average cost per lead.",
+      "sourceRef": "https://turbofuel.co/b2b-software-leads/"
+    },
+    {
+      "title": "Meta: F-Secure Horizon — Meta as a B2B channel beyond LinkedIn",
+      "situation": {
+        "businessType": "B2B cybersecurity product",
+        "audience": "B2B decision-makers defined by an ideal customer profile and messaging framework",
+        "goal": "lower-cost leads",
+        "platform": "Meta",
+        "proofAvailable": "video and static assets"
+      },
+      "strongExample": "[agency_reported_case] Source: https://www.wildfire-digital.com/case-studies/f-secure\nHook: Messaging framework written for B2B decision-makers rather than generic consumer copy\nAngle: B2B attention exists outside the office; build ICP profiling and test video and static in parallel\nHeadline: Not published\nPrimary text pattern: ICP-specific messaging with high-impact video and static assets and a structured test plan\nCTA: Not published",
+      "whyItWorks": "The lesson is the method: explicit ICP plus a messaging framework per decision-maker, tested against a known benchmark.",
+      "principles": [
+        "icp-messaging",
+        "creative-testing",
+        "b2b"
+      ],
+      "outcome": "[agency_reported_case] Reported by the agency (Wildfire), not Meta: high-quality leads in the first two weeks; Meta outperformed LinkedIn on lead volume at a significantly lower cost per lead (no figures published).",
+      "sourceRef": "https://www.wildfire-digital.com/case-studies/f-secure"
+    },
+    {
+      "title": "Meta: AI consultancy first offer — a diagnostic, audit or briefing instead of 'AI transformation'",
+      "situation": {
+        "businessType": "AI and operations consultancy",
+        "audience": "operations leaders at mid-size firms with a specific trigger (projects overrunning)",
+        "goal": "booked first calls",
+        "platform": "Meta",
+        "proofAvailable": "method and deliverable shape (no client names)"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://nask.ai/facebook-ads-for-consultants-and-consulting-firms\nHook: Name the buyer and the problem in the first line, e.g. a role plus a trigger such as projects that keep running over and nobody can say why (illustrative example in the guide, not a live ad)\nAngle: First step is a deliverable the buyer keeps (scored diagnostic, short written audit, decision briefing) rather than a free consultation\nHeadline: Offer or outcome, e.g. 'Book a 45 minute diagnostic' (illustrative)\nPrimary text pattern: Buyer and problem, then the first step, then one button; proof without client names via descriptor, scope and method, the shape of a real deliverable, credentials\nCTA: Book a call",
+      "whyItWorks": "A consultancy cannot always name clients. Naming the buyer and trigger screens the right people in, and a time-boxed deliverable is an easy yes. Only use an offer like this if the business really offers it.",
+      "principles": [
+        "buyer-and-trigger-first",
+        "concrete-first-offer",
+        "proof-without-names",
+        "one-button",
+        "consulting"
+      ],
+      "outcome": "[practitioner_guidance] No outcome published. This is practitioner guidance with an illustrative example, not a measured campaign; do not cite it as evidence of results.",
+      "sourceRef": "https://nask.ai/facebook-ads-for-consultants-and-consulting-firms"
+    },
+    {
+      "title": "Meta Ad Library patterns for B2B services — trigger first, deliverable offer, 'not for' qualifier",
+      "situation": {
+        "businessType": "B2B services and industrial firms",
+        "audience": "operators with a specific near-term trigger",
+        "goal": "qualified leads",
+        "platform": "Meta",
+        "proofAvailable": "specific one-line proof"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://klipio.io/blog/b2b-facebook-ad-examples\nHook: Trigger-first static: the first line is the buyer's situation, firm name secondary\nAngle: One job per ad; offer a concrete, time-boxed deliverable (audit, teardown, walkthrough); say who you do not take\nHeadline: Situation or deliverable, not the firm name\nPrimary text pattern: Situation in line one in the buyer's words; the deliverable; a 'not for' qualifier; a specific one-line case (role plus job) instead of a logo row\nCTA: Call, form or calendar",
+      "whyItWorks": "Copy the angle, not the asset. Specific situation language filters the wrong people out and makes the right ones feel it was written for them.",
+      "principles": [
+        "trigger-first",
+        "one-job-per-ad",
+        "deliverable-offer",
+        "qualifier",
+        "b2b"
+      ],
+      "outcome": "[practitioner_guidance] No outcome published. Observational summary of long-running ads in the Meta Ad Library as written by the source; no measured results.",
+      "sourceRef": "https://klipio.io/blog/b2b-facebook-ad-examples"
+    },
+    {
+      "title": "Meta: Intercom Fin — show the AI handling the hardest case",
+      "situation": {
+        "businessType": "AI customer-service agent",
+        "audience": "financial-services support teams",
+        "goal": "demo and trials",
+        "platform": "Meta",
+        "proofAvailable": "product chat UI"
+      },
+      "strongExample": "[observed_ad] Source: https://adkit.so/resources/ads-examples/b2b-ad-examples\nHook: A realistic mock conversation: a customer reports an unrecognised charge and the AI asks to verify identity first\nAngle: Neutralise the biggest objection (can AI be trusted with sensitive financial queries) by showing it done correctly\nHeadline: Not recorded in the source\nPrimary text pattern: Industry-specific language repeated on purpose ('complex financial queries') so the wrong audience filters itself out\nCTA: Not recorded in the source",
+      "whyItWorks": "For an AI product aimed at sceptical buyers, showing the product doing the scary thing well beats a feature list. Industry-specific vocabulary signals 'built for you'.",
+      "principles": [
+        "show-dont-tell",
+        "objection-first",
+        "industry-vocabulary",
+        "b2b-ai"
+      ],
+      "outcome": "[observed_ad] No outcome published. The source reports 223 ad variations (a sign of scaled testing), not a result.",
+      "sourceRef": "https://adkit.so/resources/ads-examples/b2b-ad-examples"
+    },
+    {
+      "title": "Meta: Settle — outcome numbers in the visual, buyer's own vocabulary in the copy",
+      "situation": {
+        "businessType": "B2B fintech for CPG brands",
+        "audience": "CPG founders and finance teams tracking SKU-level margin",
+        "goal": "trials and demos",
+        "platform": "Meta",
+        "proofAvailable": "dashboard visuals"
+      },
+      "strongExample": "[observed_ad] Source: https://adkit.so/resources/ads-examples/b2b-ad-examples\nHook: 'Know Your Margins. Every Time.' turns a common anxiety into a promise\nAngle: Specific outcome shown in the visual (green margin badges) and narrowed copy for one buyer\nHeadline: 'Know Your Margins. Every Time.' as quoted by the source\nPrimary text pattern: 'Real-time inventory + bill pay in one platform', 'SKU-level accuracy', 'Built for CPG' as quoted by the source\nCTA: Not recorded in the source",
+      "whyItWorks": "Narrow language (SKU-level, built for CPG) makes the right buyer feel addressed. Take the structure, not the numbers: figures in the visual were Settle's own.",
+      "principles": [
+        "specific-audience-callout",
+        "outcome-in-visual",
+        "buyer-vocabulary",
+        "b2b"
+      ],
+      "outcome": "[observed_ad] No outcome published.",
+      "sourceRef": "https://adkit.so/resources/ads-examples/b2b-ad-examples"
+    },
+    {
+      "title": "Meta: ScribVet — a pain-point question and a multiplier the reader can check",
+      "situation": {
+        "businessType": "AI documentation tool for veterinarians",
+        "audience": "veterinarians who write clinical notes",
+        "goal": "trials",
+        "platform": "Meta",
+        "proofAvailable": "simple 3-step product visual"
+      },
+      "strongExample": "[observed_ad] Source: https://adkit.so/resources/ads-examples/b2b-ad-examples\nHook: 'Tired of spending hours writing veterinary notes?'\nAngle: Name the exact task the niche audience dislikes, then give one comparison they can measure against their own day\nHeadline: Not recorded in the source\nPrimary text pattern: Pain question, then '5x faster than typing' and three short steps (record, let the AI write, 'Yep, that's it') as quoted by the source\nCTA: Not recorded in the source",
+      "whyItWorks": "A narrow audience plus a specific recurring task is enough for a hook; a simple multiplier lets the reader do the maths. Only use a multiplier if you can support it.",
+      "principles": [
+        "audience-callout",
+        "pain-question-hook",
+        "simple-steps",
+        "b2b-ai"
+      ],
+      "outcome": "[observed_ad] No outcome published. The source notes the ad was still active after 472 days on a single variation (longevity, not a measured result).",
+      "sourceRef": "https://adkit.so/resources/ads-examples/b2b-ad-examples"
+    },
+    {
+      "title": "Meta: Notion — anchor the offer, list concrete day-one actions, remove friction",
+      "situation": {
+        "businessType": "productivity and AI software",
+        "audience": "teams evaluating AI workspace tools",
+        "goal": "trials",
+        "platform": "Meta",
+        "proofAvailable": "free trial offer"
+      },
+      "strongExample": "[observed_ad] Source: https://adkit.so/resources/ads-examples/b2b-ad-examples\nHook: 'Get up to $12,000 of Free Notion' placed under the call-to-action\nAngle: Reframe a free trial as a large gift, then list specific capabilities\nHeadline: Not recorded in the source\nPrimary text pattern: A checklist of concrete capabilities ('AI analyzes PDFs, images & documents'); 'No Credit Card Required'\nCTA: Not recorded in the source",
+      "whyItWorks": "A concrete value anchor plus a list of specific actions beats abstract 'productivity'. Never copy an offer that the business does not actually make.",
+      "principles": [
+        "anchored-offer",
+        "specific-capabilities",
+        "friction-removal",
+        "b2b-ai"
+      ],
+      "outcome": "[observed_ad] No outcome published.",
+      "sourceRef": "https://adkit.so/resources/ads-examples/b2b-ad-examples"
+    },
+    {
+      "title": "Meta: HeadshotPro — name the free alternative the buyer already tried",
+      "situation": {
+        "businessType": "AI service for professionals",
+        "audience": "people who tried ChatGPT for a profile photo",
+        "goal": "purchases",
+        "platform": "Meta",
+        "proofAvailable": "before and after photo"
+      },
+      "strongExample": "[observed_ad] Source: https://adkit.so/resources/ads-examples/b2b-ad-examples\nHook: 'Sorry, ChatGPT' in the headline calls out something the audience has already tried\nAngle: Side-by-side result as proof, then stacked reassurance in order of objection\nHeadline: 'Sorry, ChatGPT' as quoted by the source\nPrimary text pattern: Speed repeated ('2 hours or less'), then a checklist: no appointments, many photos, quick sign-up, full refund guarantee\nCTA: Not recorded in the source",
+      "whyItWorks": "Referencing a shared experience creates recognition; the checklist removes objections one by one. The guarantee is HeadshotPro's own; do not borrow one.",
+      "principles": [
+        "shared-experience-hook",
+        "before-after-proof",
+        "objection-handling",
+        "ai-service"
+      ],
+      "outcome": "[observed_ad] No outcome published.",
+      "sourceRef": "https://adkit.so/resources/ads-examples/b2b-ad-examples"
+    },
+    {
+      "title": "LinkedIn: Coefficient — meme pattern interrupt, then professional identity",
+      "situation": {
+        "businessType": "B2B spreadsheet automation tool",
+        "audience": "professionals who live in spreadsheets",
+        "goal": "signups",
+        "platform": "LinkedIn",
+        "proofAvailable": "meme visual"
+      },
+      "strongExample": "[observed_ad] Source: https://adkit.so/resources/ads-examples/b2b-ad-examples\nHook: A one-slice pie chart: 'People who use spreadsheets: 100%'\nAngle: Humour to stop the scroll on a platform full of pitch-deck ads, then make the reader the hero\nHeadline: 'Become the hero in your org.' as quoted by the source\nPrimary text pattern: Social proof line ('500K pros are automating data imports') then the identity headline\nCTA: Not recorded in the source",
+      "whyItWorks": "On LinkedIn people care how they look at work, so positioning the buyer as the hero rather than the tool earns attention. The social-proof figure was Coefficient's own.",
+      "principles": [
+        "pattern-interrupt",
+        "buyer-as-hero",
+        "social-proof-line",
+        "b2b"
+      ],
+      "outcome": "[observed_ad] No outcome published. The source reports the ad ran for 430 days on one variation (longevity, not a measured result).",
+      "sourceRef": "https://adkit.so/resources/ads-examples/b2b-ad-examples"
+    },
+    {
+      "title": "LinkedIn: HubSpot — sell the shortcut to a dreaded task, not the CRM",
+      "situation": {
+        "businessType": "B2B software",
+        "audience": "marketers",
+        "goal": "lead magnet downloads",
+        "platform": "LinkedIn",
+        "proofAvailable": "template asset"
+      },
+      "strongExample": "[observed_ad] Source: https://adkit.so/resources/ads-examples/b2b-ad-examples\nHook: 'We built the definitive Marketing Plan Template so you don't have to.'\nAngle: Free template that solves a recurring professional chore; the product conversation comes after the download\nHeadline: Not recorded in the source\nPrimary text pattern: One sentence naming the asset and the chore it removes\nCTA: Download the template",
+      "whyItWorks": "A zero-commitment asset that removes a recurring pain earns the right to the next conversation.",
+      "principles": [
+        "useful-asset-offer",
+        "pain-shortcut",
+        "one-sentence-copy",
+        "b2b"
+      ],
+      "outcome": "[observed_ad] No outcome published.",
+      "sourceRef": "https://adkit.so/resources/ads-examples/b2b-ad-examples"
+    },
+    {
+      "title": "Meta: Superside — an AI-enhanced creative service speaks to agency fatigue",
+      "situation": {
+        "businessType": "AI-enhanced creative services company",
+        "audience": "brand and marketing teams using traditional agencies",
+        "goal": "booked calls",
+        "platform": "Meta",
+        "proofAvailable": "service workflow and team"
+      },
+      "strongExample": "[observed_ad] Source: https://adswipefile.com/ads/340711e2-6dcb-4400-aa1b-27ff2525e5a6\nHook: On-screen 'WHY BRANDS ARE DITCHING AGENCIES' opening a creator-to-camera video\nAngle: A services company explaining how it combines AI workflows with experienced people, ending on a call booking\nHeadline: Not recorded in the source\nPrimary text pattern: Bold-claim hook, then how it works (top creatives plus AI workflows guided by real people), social proof, then 'BOOK A CALL'\nCTA: Book a call",
+      "whyItWorks": "For AI-enabled services the credible angle is people plus AI, shown as a process, with a plain call-to-action. Copy the structure, never the unverified claim.",
+      "principles": [
+        "people-plus-ai",
+        "process-explanation",
+        "clear-cta",
+        "ai-services"
+      ],
+      "outcome": "[observed_ad] No outcome published. The source says the ad ran 32 days, 5 times longer than the brand's usual (longevity only). The ad's own efficiency claim is the advertiser's and unverified here; do not reuse it.",
+      "sourceRef": "https://adswipefile.com/ads/340711e2-6dcb-4400-aa1b-27ff2525e5a6"
+    }
+  ]
+}
