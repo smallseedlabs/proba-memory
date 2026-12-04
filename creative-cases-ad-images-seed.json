@@ -1,0 +1,270 @@
+{
+  "schema": "proba.creative-cases/v1",
+  "version": "2026-12-04.ad-image-cases",
+  "description": "Sourced ad IMAGE cases: visual concept, how it ties to the hook, format, and why it worked, plus anti-patterns (decorative stock, product screenshots, brand-name puns). Provenance is the first tag of strongExample and outcome: verified_case, agency_reported_case (outcome reported by the party that ran it), observed_ad (no outcome, longevity at most), practitioner_guidance (no outcome). Outcomes appear only when the source states them.",
+  "cases": [
+    {
+      "title": "Ad image: Motion — café photo with a handwritten one-line promise",
+      "situation": {
+        "businessType": "AI productivity SaaS",
+        "audience": "busy professionals and managers",
+        "goal": "trial sign-ups",
+        "platform": "Meta",
+        "proofAvailable": "none in the image"
+      },
+      "weakExample": "A polished brand graphic with the logo, a product dashboard and three feature bullets.",
+      "strongExample": "[observed_ad] Source: https://www.gethookedmarketing.com/p/b2b-saas-ad-examples\nVisual concept: A casual photo that looks snapped in a café, with one handwritten line ('my calendar literally creates itself') and colourful calendar blocks.\nTie to hook: The image IS the hook: one value proposition, written as the user would say it, no UI or logo.\nFormat: Meta Feed static image; organic, low-polish look.",
+      "whyItWorks": "Native-looking images are read as content rather than an ad, and a single scribbled promise is processed in a glance.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "native-look",
+        "one-message",
+        "no-ui"
+      ],
+      "outcome": "[observed_ad] No outcome published; the author reports it ran about 707 days among ~19,000 Meta ads from the advertiser (longevity only).",
+      "sourceRef": "https://www.gethookedmarketing.com/p/b2b-saas-ad-examples"
+    },
+    {
+      "title": "Ad image: Motion — 'Just use AI', no UI, no branding",
+      "situation": {
+        "businessType": "AI productivity SaaS",
+        "audience": "busy professionals",
+        "goal": "trial sign-ups",
+        "platform": "Meta",
+        "proofAvailable": "price point and free trial in copy"
+      },
+      "weakExample": "A screenshot of the app with a feature list overlaid.",
+      "strongExample": "[observed_ad] Source: https://www.gethookedmarketing.com/p/b2b-saas-ad-examples\nVisual concept: A plain image built around a direct demand ('Just use AI') and one bold promise; no user interface, branding or polish.\nTie to hook: The visual carries the tension of the hook; objections (price, risk) are handled in the headline outside the image.\nFormat: Meta Feed static image.",
+      "whyItWorks": "Simple, fluent visuals that carry one demand create tension without asking the reader to study anything.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "simplicity",
+        "tension",
+        "no-ui"
+      ],
+      "outcome": "[observed_ad] No outcome published; the author reports a runtime of about 752 days (longevity only).",
+      "sourceRef": "https://www.gethookedmarketing.com/p/b2b-saas-ad-examples"
+    },
+    {
+      "title": "Ad image: Superchat — white text on black, nothing else",
+      "situation": {
+        "businessType": "B2B messaging SaaS",
+        "audience": "small and mid-size businesses",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "none in the image"
+      },
+      "weakExample": "A generic stock photo of smiling people at laptops with the hook in small text.",
+      "strongExample": "[observed_ad] Source: https://www.gethookedmarketing.com/p/b2b-saas-ad-examples\nVisual concept: White text on a plain black background stating one value proposition.\nTie to hook: When there is no honest photo to show, the hook itself, set large and high-contrast, is the image.\nFormat: Meta Feed static image, typographic.",
+      "whyItWorks": "High contrast stands out in a feed; a typographic image cannot be mistaken for decoration and makes no visual claim the copy cannot back.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "typographic",
+        "high-contrast",
+        "claim-safe"
+      ],
+      "outcome": "[observed_ad] No outcome published; the author reports a runtime of about 54 days (longevity only).",
+      "sourceRef": "https://www.gethookedmarketing.com/p/b2b-saas-ad-examples"
+    },
+    {
+      "title": "Ad image: Fibbler — a meme that shows the reader's own work pain",
+      "situation": {
+        "businessType": "B2B marketing attribution SaaS",
+        "audience": "B2B marketers",
+        "goal": "demo requests",
+        "platform": "LinkedIn",
+        "proofAvailable": "none in the image"
+      },
+      "weakExample": "A photo of a rocket or a growth chart to suggest 'results'.",
+      "strongExample": "[observed_ad] Source: https://www.gethookedmarketing.com/p/b2b-saas-ad-examples\nVisual concept: A meme-style image aimed at 'B2B marketers'; the description plays out the familiar exchange: CEO: 'Prove that our paid ads are working.' Marketer: 'Well, it's complicated because...'\nTie to hook: The image dramatizes the exact moment of pain (proving attribution) the product removes.\nFormat: LinkedIn single image, meme format.",
+      "whyItWorks": "Readers stop for a scene they recognise from their own week; the pain is specific to the job title.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "show-the-pain-moment",
+        "job-specific",
+        "native-look"
+      ],
+      "outcome": "[observed_ad] No outcome published; the author reports a runtime of about 166 days on LinkedIn (longevity only).",
+      "sourceRef": "https://www.gethookedmarketing.com/p/b2b-saas-ad-examples"
+    },
+    {
+      "title": "Ad image: Lovable — looks like a creator screenshot, first-person problem",
+      "situation": {
+        "businessType": "AI app builder",
+        "audience": "problem-aware builders and founders",
+        "goal": "sign-ups",
+        "platform": "Meta",
+        "proofAvailable": "none in the image"
+      },
+      "weakExample": "A corporate hero banner with the brand name and tagline.",
+      "strongExample": "[observed_ad] Source: https://www.gethookedmarketing.com/p/b2b-saas-ad-examples\nVisual concept: An image that looks like a frame from a creator video, with a first-person hook addressing a problem-aware audience.\nTie to hook: Nothing looks corporate; the first-person line states the problem the reader already has.\nFormat: Meta Feed static image, creator-style.",
+      "whyItWorks": "Images that look like the organic content of the platform get attention that branded banners do not.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "native-look",
+        "first-person-problem"
+      ],
+      "outcome": "[observed_ad] No outcome published; the author reports a runtime of about 119 days (longevity only).",
+      "sourceRef": "https://www.gethookedmarketing.com/p/b2b-saas-ad-examples"
+    },
+    {
+      "title": "Ad image: Invoice Butler — name the chore, show the chore",
+      "situation": {
+        "businessType": "B2B accounts-receivable automation",
+        "audience": "finance leads and controllers at growing B2B companies",
+        "goal": "booked demos",
+        "platform": "Meta",
+        "proofAvailable": "customer stories (unnamed in ads)"
+      },
+      "weakExample": "An ad about 'AI-powered accounts receivable automation' with a dashboard.",
+      "strongExample": "[agency_reported_case] Source: https://tempa.agency/work/invoice-butler\nVisual concept: Each ad was built around one collections chore: 'Small invoice stack. Big cash drag.', 'Your AR hire you never had to make.', 'Your invoice got rejected. Again.' (supplier portal).\nTie to hook: The visual idea is the chore itself (a small stack of overdue invoices, a rejected portal invoice), not the software.\nFormat: Meta static and video ads, each with its own landing page and booking calendar.",
+      "whyItWorks": "Finance leads recognise the specific job they resent; naming and showing that job beat describing the product.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "name-the-chore",
+        "show-the-pain-moment",
+        "no-ui"
+      ],
+      "outcome": "[agency_reported_case] Reported by the agency that ran it: 19 booked demos from Meta over ten weeks at $428 each against a $1,800 target ($8,137 spend); one video opening on 'Chasing invoices is the job that appeared underneath your job' booked 12 of the 19.",
+      "sourceRef": "https://tempa.agency/work/invoice-butler"
+    },
+    {
+      "title": "Ad image: Clientracker — dramatize the moment the audience hates",
+      "situation": {
+        "businessType": "vertical productivity SaaS (real-estate CRM), newly launched",
+        "audience": "Canadian real-estate agents",
+        "goal": "free-trial sign-ups",
+        "platform": "Meta",
+        "proofAvailable": "none (no testimonials yet)"
+      },
+      "weakExample": "Feature-led creative listing deal tracking, document storage and reporting.",
+      "strongExample": "[agency_reported_case] Source: https://www.adovateagency.com/case-studies/clientracker-casestudy\nVisual concept: Creative dramatized the moments agents hate: not knowing where a client file is, missing a follow-up, a CRM that looks like accounting software; 'scattered agent' vs 'organized agent' contrasts.\nTie to hook: Recognition before promotion: the viewer sees their own problem before the product appears.\nFormat: Meta video and statement ads with lead forms.",
+      "whyItWorks": "With no social proof, recognising oneself in the problem made an abstract benefit concrete.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "show-the-pain-moment",
+        "recognition-over-promotion",
+        "no-proof-needed"
+      ],
+      "outcome": "[agency_reported_case] Reported by the agency that ran it: 260 trial sign-ups in under 10 weeks (Jan-Mar 2026), reaching over 120,000 Canadian real-estate professionals.",
+      "sourceRef": "https://www.adovateagency.com/case-studies/clientracker-casestudy"
+    },
+    {
+      "title": "Ad image: Anti-pattern: static product screenshots on Meta",
+      "situation": {
+        "businessType": "B2B analytics SaaS",
+        "audience": "finance and operations decision-makers",
+        "goal": "leads",
+        "platform": "Meta",
+        "proofAvailable": "customer testimonial available"
+      },
+      "weakExample": "A dashboard screenshot as the ad image.",
+      "strongExample": "[agency_reported_case] Source: https://appgrowthstudio.com/ascend-analytics-3-2x-roas-hard-won-lessons/\nVisual concept: Static images of the software interface were paused; replaced by problem/solution creative such as a frustrated manager drowning in spreadsheets, then the same manager relieved.\nTie to hook: The working visual shows the reader's problem state, not the dashboard.\nFormat: Meta static images vs short video.",
+      "whyItWorks": "People on Facebook are not looking to study a dashboard; they respond to a recognisable problem and its relief.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "anti-pattern",
+        "no-ui",
+        "show-the-pain-moment"
+      ],
+      "outcome": "[agency_reported_case] Reported by the practitioner who ran it: product-screenshot statics had a 0.8% CTR and very few conversions; the account later averaged a $120 CPL over 90 days after the creative overhaul.",
+      "sourceRef": "https://appgrowthstudio.com/ascend-analytics-3-2x-roas-hard-won-lessons/"
+    },
+    {
+      "title": "Ad image: Anti-pattern: decorative or generic stock images are ignored",
+      "situation": {
+        "businessType": "any B2B website or ad",
+        "audience": "general",
+        "goal": "attention",
+        "platform": "web / any",
+        "proofAvailable": "n/a"
+      },
+      "weakExample": "A stock photo of people in a meeting, or a mood image 'to jazz things up'.",
+      "strongExample": "[practitioner_guidance] Source: https://www.nngroup.com/articles/photos-as-web-content/\nVisual concept: Information-carrying images (real people, relevant product detail) are studied; big feel-good decorative images and stock photos of generic people are ignored.\nTie to hook: An image only earns attention if it carries information relevant to what the reader came for, here the pain in the hook.\nFormat: Any.",
+      "whyItWorks": "NN/g eyetracking studies found users skip purely decorative imagery and scrutinise images with relevant content.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "anti-pattern",
+        "no-generic-stock",
+        "information-carrying"
+      ],
+      "outcome": "[practitioner_guidance] No campaign outcome; eyetracking research guidance (Nielsen Norman Group).",
+      "sourceRef": "https://www.nngroup.com/articles/photos-as-web-content/"
+    },
+    {
+      "title": "Ad image: Anti-pattern: stock photos in B2B social ads",
+      "situation": {
+        "businessType": "B2B SaaS",
+        "audience": "B2B buyers on LinkedIn",
+        "goal": "clicks and leads",
+        "platform": "LinkedIn",
+        "proofAvailable": "varies"
+      },
+      "weakExample": "A handshake-in-a-boardroom or hands-on-keyboard stock photo.",
+      "strongExample": "[practitioner_guidance] Source: https://zenabm.com/blog/linkedin-single-image-ads-best-practices-for-abm\nVisual concept: Use custom visuals: a real team photo, a branded diagram, or a graphic that states one problem, offer or result; keep image text to one short phrase.\nTie to hook: One message per ad: the image should support the single problem in the hook rather than fill space.\nFormat: LinkedIn single image (square 1200x1200 as a start).",
+      "whyItWorks": "Professional audiences recognise stock instantly and file it as an ad to skip.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "anti-pattern",
+        "no-generic-stock",
+        "one-message"
+      ],
+      "outcome": "[practitioner_guidance] No published outcome; the author reports that none of their high-CTR single image ads used stock photography.",
+      "sourceRef": "https://zenabm.com/blog/linkedin-single-image-ads-best-practices-for-abm"
+    },
+    {
+      "title": "Ad image: Anti-pattern: puns and brand-name wordplay that telegraph nothing",
+      "situation": {
+        "businessType": "any advertiser",
+        "audience": "general",
+        "goal": "attention and response",
+        "platform": "print / any feed",
+        "proofAvailable": "n/a"
+      },
+      "weakExample": "A seedling in a pot for 'Small Seed Lab'.",
+      "strongExample": "[practitioner_guidance] Source: https://uat.campaignlive.co.uk/article/excerpt-confessions-advertising-man/996114\nVisual concept: Ogilvy: 'Some copywriters write tricky headlines - puns, literary allusions, and other obscurities. This is a sin... Your headline must telegraph what you want to say.' Applied to images: a visual pun on the brand name (a seed for a company called Seed, a rocket for 'launch') says nothing about the reader's problem.\nTie to hook: The image must telegraph the hook's pain or outcome at a glance; a brand-name echo requires the reader to decode it and still learns nothing.\nFormat: Any.",
+      "whyItWorks": "Readers move fast through a crowded feed and will not stop to decipher obscure or whimsical material.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "anti-pattern",
+        "no-brand-pun",
+        "telegraph-the-message"
+      ],
+      "outcome": "[practitioner_guidance] No campaign outcome; Ogilvy wrote this about headlines (Confessions of an Advertising Man), and the same principle applies to a visual pun.",
+      "sourceRef": "https://uat.campaignlive.co.uk/article/excerpt-confessions-advertising-man/996114"
+    },
+    {
+      "title": "Ad image: Format: Facebook Feed image specs (4:5 vertical)",
+      "situation": {
+        "businessType": "any advertiser",
+        "audience": "Facebook Feed users on mobile",
+        "goal": "any",
+        "platform": "Meta",
+        "proofAvailable": "n/a"
+      },
+      "weakExample": "A 1.91:1 landscape banner that shrinks to a strip on mobile.",
+      "strongExample": "[practitioner_guidance] Source: https://www.facebook.com/business/ads-guide/update/image/facebook-feed\nVisual concept: Meta recommends a 4:5 vertical image (1440x1800, JPG or PNG) for Facebook Feed single-image ads; feed supports 1:1 and 4:5.\nTie to hook: A vertical image takes more of the mobile screen, so the visual that carries the hook gets more room.\nFormat: Meta Feed single image, 4:5, minimum 600x750.",
+      "whyItWorks": "Platform specification: images that fill more of the mobile screen are easier to notice.",
+      "principles": [
+        "ad-image",
+        "visual",
+        "format",
+        "meta-feed",
+        "4:5"
+      ],
+      "outcome": "[practitioner_guidance] No campaign outcome; platform specification from the Meta Ads Guide.",
+      "sourceRef": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed"
+    }
+  ]
+}
