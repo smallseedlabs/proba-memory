@@ -50,6 +50,8 @@ export interface CreativeCaseInsert {
 export interface CreativeCaseSearchResult {
   case: CreativeCase;
   score: number;
+  /** How this hit was found: embedding similarity (same model only) or Postgres full-text search. */
+  path?: 'vector' | 'fulltext';
 }
 
 export interface CreativeCaseSearchOptions {
