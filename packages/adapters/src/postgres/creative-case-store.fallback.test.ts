@@ -65,6 +65,21 @@ describe('creative case store: embedder failure never becomes an error', () => {
   });
 });
 
+describe('creative case store: re-seeding during an outage', () => {
+  it('keeps the existing vector and its model when the embedder is down (never nulls or relabels it)', async () => {
+    const { pool, calls } = fakePool((sql) => (sql.includes('lower(title)') ? [{ id: 'existing' }] : []));
+    const store = new PostgresCreativeCaseStore(pool, embedder(async () => { throw new Error('429'); }));
+    await store.insert({
+      kind: 'creative_case', title: 't', situation: { businessType: 'b', audience: 'a', goal: 'g', platform: 'meta', proofAvailable: 'p' },
+      strongExample: 's', whyItWorks: 'w', principles: [], outcome: 'o', source: 'seed',
+    } as never);
+    const update = calls.find((c) => c.sql.startsWith('UPDATE'))!;
+    expect(update.sql).toContain('COALESCE($15::vector, embedding)');
+    expect(update.sql).toMatch(/CASE WHEN \$15::vector IS NULL THEN embedding_model/);
+    expect(update.params.slice(14, 17)).toEqual([null, null, null]);
+  });
+});
+
 describe('creative case store: vector spaces are never mixed', () => {
   it('compares only with rows embedded by the same model and version, and tops up by text only', async () => {
     const { pool, calls } = fakePool((sql) => (sql.includes('<=>') ? [row('00000000-0000-4000-8000-000000000002', 'Ad image: v')] : [row('00000000-0000-4000-8000-000000000003', 'Ad image: t')]));
