@@ -152,7 +152,7 @@ export async function createRuntime(config: AppConfig, options: CreateRuntimeOpt
     if (!embedder) throw new Error('creativeCases needs embedder to be enabled');
     const { PostgresCreativeCaseStore } = await import('../postgres/creative-case-store.js');
     const { InMemoryCreativeCaseStore } = await import('../memory/creative-case-store.js');
-    creativeCases = track(a.memoryStore === 'postgres' ? new PostgresCreativeCaseStore(getPool(), embedder) : new InMemoryCreativeCaseStore(embedder));
+    creativeCases = track(a.memoryStore === 'postgres' ? new PostgresCreativeCaseStore(getPool(), embedder, logger) : new InMemoryCreativeCaseStore(embedder));
   }
   const logStore = needs.retrieval ? track(await registries.retrievalLogStore.create(a.retrievalLogStore, deps)) : undefined;
   const tokens = needs.retrieval ? await registries.tokenCounter.create(a.tokenCounter, deps) : undefined;

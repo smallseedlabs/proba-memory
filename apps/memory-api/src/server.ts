@@ -649,6 +649,8 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
         await deps.retrieval.recordRead(contextOf(request, session), 'creative_case_search', {
           k: body.k ?? 5,
           ...(body.platform ? { platform: body.platform } : {}),
+          returned: results.length,
+          paths: [...new Set(results.map((r) => r.path ?? 'vector'))].join('+') || 'none',
         });
         return { cases: results };
       });
