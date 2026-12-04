@@ -210,7 +210,10 @@ export class PostgresCreativeCaseStore implements CreativeCaseStore {
            situation_goal = $5, situation_platform = $6, situation_proof_available = $7,
            weak_example = $8, strong_example = $9, why_it_works = $10, principles = $11,
            outcome = $12, source = $13, source_ref = $14,
-           embedding = $15::vector, embedding_model = $16, embedding_version = $17, updated_at = now()
+           embedding = COALESCE($15::vector, embedding),
+           embedding_model = CASE WHEN $15::vector IS NULL THEN embedding_model ELSE $16 END,
+           embedding_version = CASE WHEN $15::vector IS NULL THEN embedding_version ELSE $17 END,
+           updated_at = now()
          WHERE id = $18`,
         [...common, existingId]
       );
