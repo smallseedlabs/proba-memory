@@ -1,0 +1,237 @@
+{
+  "schema": "proba.creative-cases/v1",
+  "version": "2026-12-05.targeting-and-settings",
+  "description": "Practitioner targeting, bidding, and campaign-settings case studies for Meta and Reddit across B2B, DevTools, Startups, SaaS, Consumer, and E-commerce. Provenance is [practitioner_guidance] with no invented numeric outcomes.",
+  "cases": [
+    {
+      "title": "Meta Targeting: B2B AI studio / enterprise operations automation",
+      "situation": {
+        "businessType": "B2B AI studio / custom enterprise software",
+        "audience": "operations managers, IT leads, and SMB/mid-market decision-makers",
+        "goal": "traffic and qualified discovery inquiries",
+        "platform": "Meta",
+        "proofAvailable": "service positioning and concrete workflow pain"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://www.facebook.com/business/help/182371508761821\nTargeting: geolocations=[\"GB\"], languages=[\"EN\"], ageMin=25, ageMax=60, interests=[\"Enterprise software\", \"Business operations\", \"Small business\", \"Artificial intelligence\"]\nSettings: objective=OUTCOME_TRAFFIC, optimizationGoal=LINK_CLICKS, billingEvent=IMPRESSIONS, bidStrategy=LOWEST_COST_WITHOUT_CAP\nWhy this setup: Never run bare country+language targeting for B2B services; pairing business-operations and enterprise-software interests with age 25-60 filters out casual consumer clicks while keeping the UK audience broad enough for Meta's delivery algorithm.",
+      "whyItWorks": "Broad country-only targeting wastes budget on non-buyers. Stacking 3-5 relevant B2B interests with a 25-60 age band and LOWEST_COST_WITHOUT_CAP gives Meta's delivery system strong initial buyer signals without over-constraining a £4-£15/day budget.",
+      "principles": [
+        "targeting-interests-required",
+        "b2b-age-band-25-60",
+        "lowest-cost-bidding",
+        "meta-traffic-link-clicks"
+      ],
+      "outcome": "[practitioner_guidance] Standard Meta B2B targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://www.facebook.com/business/help/182371508761821"
+    },
+    {
+      "title": "Meta Targeting: Developer tools, Discord bots, and technical SaaS",
+      "situation": {
+        "businessType": "developer tool / Discord integration / technical SaaS",
+        "audience": "software engineers, technical founders, and community builders",
+        "goal": "signups, Discord logins, or product trials",
+        "platform": "Meta",
+        "proofAvailable": "live product or landing page"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://www.facebook.com/business/help/182371508761821\nTargeting: geolocations=[\"GB\", \"US\"], languages=[\"EN\"], ageMin=20, ageMax=45, interests=[\"Software engineering\", \"Developer tools\", \"Discord\", \"Software as a service\"]\nSettings: objective=OUTCOME_TRAFFIC, optimizationGoal=LINK_CLICKS, billingEvent=IMPRESSIONS, bidStrategy=LOWEST_COST_WITHOUT_CAP\nWhy this setup: Technical products need explicit tech/community interests (Software engineering, Developer tools, Discord) and a 20-45 age window so impressions land on active builders rather than general consumers.",
+      "whyItWorks": "Naming the exact ecosystem interests (e.g., Discord, Developer tools, Software engineering) steers Meta's lookalike/delivery model toward technical users from day one.",
+      "principles": [
+        "targeting-interests-required",
+        "devtools-ecosystem-interests",
+        "age-band-20-45",
+        "lowest-cost-bidding"
+      ],
+      "outcome": "[practitioner_guidance] Standard Meta DevTools targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://www.facebook.com/business/help/182371508761821"
+    },
+    {
+      "title": "Meta Targeting: Startup founders and SMB owners",
+      "situation": {
+        "businessType": "B2B product or agency serving startups and small businesses",
+        "audience": "startup founders, managing directors, and small business owners",
+        "goal": "traffic and consultation bookings",
+        "platform": "Meta",
+        "proofAvailable": "clear problem-solution offer"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://www.facebook.com/business/help/182371508761821\nTargeting: geolocations=[\"GB\"], languages=[\"EN\"], ageMin=24, ageMax=58, interests=[\"Entrepreneurship\", \"Startup company\", \"Small and medium-sized enterprises\", \"Business owner\"]\nSettings: objective=OUTCOME_TRAFFIC, optimizationGoal=LINK_CLICKS, billingEvent=IMPRESSIONS, bidStrategy=LOWEST_COST_WITHOUT_CAP\nWhy this setup: Founder and SMB interests anchor delivery on business decision-makers rather than employees without budget authority.",
+      "whyItWorks": "Entrepreneurship + SME interests combined with age 24-58 concentrates impressions on people actively running or building businesses.",
+      "principles": [
+        "targeting-interests-required",
+        "founder-smb-interests",
+        "b2b-decision-makers"
+      ],
+      "outcome": "[practitioner_guidance] Standard Meta SMB/founder targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://www.facebook.com/business/help/182371508761821"
+    },
+    {
+      "title": "Meta Targeting: Workflow automation & B2B SaaS productivity",
+      "situation": {
+        "businessType": "B2B SaaS / workflow automation platform",
+        "audience": "ops leads, product managers, and analysts",
+        "goal": "landing page clicks and trial starts",
+        "platform": "Meta",
+        "proofAvailable": "feature and workflow specifics"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://www.facebook.com/business/help/182371508761821\nTargeting: geolocations=[\"GB\"], languages=[\"EN\"], ageMin=25, ageMax=55, interests=[\"Workflow automation\", \"Software as a service\", \"Project management software\", \"Productivity software\"]\nSettings: objective=OUTCOME_TRAFFIC, optimizationGoal=LINK_CLICKS, billingEvent=IMPRESSIONS, bidStrategy=LOWEST_COST_WITHOUT_CAP\nWhy this setup: Targeting adjacent productivity and SaaS categories reaches teams already buying software to eliminate manual work.",
+      "whyItWorks": "Category-intent interests reach buyers who already understand SaaS tools and have budget for workflow software.",
+      "principles": [
+        "targeting-interests-required",
+        "category-intent-interests",
+        "lowest-cost-bidding"
+      ],
+      "outcome": "[practitioner_guidance] Standard Meta SaaS targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://www.facebook.com/business/help/182371508761821"
+    },
+    {
+      "title": "Meta Targeting: Consumer / prosumer app",
+      "situation": {
+        "businessType": "consumer or prosumer mobile/web app",
+        "audience": "individuals looking for personal productivity or lifestyle tools",
+        "goal": "app installs or signups",
+        "platform": "Meta",
+        "proofAvailable": "clear consumer benefit"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://www.facebook.com/business/help/182371508761821\nTargeting: geolocations=[\"GB\"], languages=[\"EN\"], ageMin=20, ageMax=50, interests=[\"Productivity software\", \"Mobile apps\", \"Time management\"]\nSettings: objective=OUTCOME_TRAFFIC, optimizationGoal=LINK_CLICKS, billingEvent=IMPRESSIONS, bidStrategy=LOWEST_COST_WITHOUT_CAP\nWhy this setup: Consumer apps still benefit from 2-3 category interests and a 20-50 age range on small test budgets rather than completely untargeted national delivery.",
+      "whyItWorks": "Light interest guardrails keep small-budget consumer tests from drifting into irrelevant demographics while maintaining broad reach.",
+      "principles": [
+        "targeting-interests-required",
+        "consumer-category-interests",
+        "small-budget-guardrail"
+      ],
+      "outcome": "[practitioner_guidance] Standard Meta consumer app targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://www.facebook.com/business/help/182371508761821"
+    },
+    {
+      "title": "Meta Targeting: D2C e-commerce / physical product",
+      "situation": {
+        "businessType": "D2C e-commerce brand",
+        "audience": "online shoppers matching the product niche",
+        "goal": "store traffic and purchases",
+        "platform": "Meta",
+        "proofAvailable": "product catalog and offer"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://www.facebook.com/business/help/182371508761821\nTargeting: geolocations=[\"GB\"], languages=[\"EN\"], ageMin=22, ageMax=54, interests=[\"Online shopping\", \"Consumer electronics\"]\nSettings: objective=OUTCOME_TRAFFIC, optimizationGoal=LINK_CLICKS, billingEvent=IMPRESSIONS, bidStrategy=LOWEST_COST_WITHOUT_CAP\nWhy this setup: Pairing Online shopping with the product-category interest focuses initial spend on active e-commerce buyers.",
+      "whyItWorks": "Shopping-behavior + niche-category interests prevent early impressions from going to non-shoppers.",
+      "principles": [
+        "targeting-interests-required",
+        "ecommerce-buyer-interests",
+        "lowest-cost-bidding"
+      ],
+      "outcome": "[practitioner_guidance] Standard Meta e-commerce targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://www.facebook.com/business/help/182371508761821"
+    },
+    {
+      "title": "Reddit Targeting: B2B AI studio / enterprise operations",
+      "situation": {
+        "businessType": "B2B AI studio / custom enterprise automation",
+        "audience": "engineers, sysadmins, and operations leads tired of manual reporting",
+        "goal": "high-intent site clicks",
+        "platform": "Reddit",
+        "proofAvailable": "concrete operational pain point"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://business.reddithelp.com/s/article/Reddit-Ads-Targeting\nTargeting: geolocations=[\"GB\"], languages=[\"EN\"], communities=[\"r/ExperiencedDevs\", \"r/sysadmin\", \"r/operations\", \"r/artificial\"], keywords=[\"spreadsheet automation\", \"manual reporting\", \"enterprise AI\"], locations=[\"FEED\", \"COMMENTS_PAGE\"], expandTargeting=false\nWhy this setup: Reddit requires subreddit communities and/or keywords — never Meta free-text interests. Targeting r/ExperiencedDevs, r/sysadmin, and r/operations puts the ad directly in front of technical operators who feel the pain.",
+      "whyItWorks": "Reddit targeting is community-first. Specific subreddits + pain-point keywords + FEED and COMMENTS_PAGE placements reach technical buyers in context.",
+      "principles": [
+        "reddit-communities-required",
+        "no-meta-interests-on-reddit",
+        "reddit-keywords-and-placements"
+      ],
+      "outcome": "[practitioner_guidance] Standard Reddit B2B targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://business.reddithelp.com/s/article/Reddit-Ads-Targeting"
+    },
+    {
+      "title": "Reddit Targeting: Developer tools, Discord bots, and SaaS launches",
+      "situation": {
+        "businessType": "developer tool / Discord app / SaaS",
+        "audience": "indie builders, Discord community admins, and web developers",
+        "goal": "product clicks and signups",
+        "platform": "Reddit",
+        "proofAvailable": "product demo or clear use case"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://business.reddithelp.com/s/article/Reddit-Ads-Targeting\nTargeting: geolocations=[\"GB\", \"US\"], languages=[\"EN\"], communities=[\"r/SideProject\", \"r/SaaS\", \"r/webdev\", \"r/discordapp\"], keywords=[\"discord bot\", \"developer tool\", \"workflow\"], locations=[\"FEED\", \"COMMENTS_PAGE\"], expandTargeting=false\nWhy this setup: r/SideProject, r/SaaS, r/webdev, and r/discordapp match the exact builder and Discord audience without leaking spend to unrelated subreddits.",
+      "whyItWorks": "Builder subreddits respond well to direct, honest copy paired with tight community targeting and expandTargeting=false on small budgets.",
+      "principles": [
+        "reddit-communities-required",
+        "devtools-subreddits",
+        "no-meta-interests-on-reddit"
+      ],
+      "outcome": "[practitioner_guidance] Standard Reddit DevTools targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://business.reddithelp.com/s/article/Reddit-Ads-Targeting"
+    },
+    {
+      "title": "Reddit Targeting: Startup founders and small business owners",
+      "situation": {
+        "businessType": "B2B service or tool for startups and SMBs",
+        "audience": "founders and small business operators",
+        "goal": "traffic and leads",
+        "platform": "Reddit",
+        "proofAvailable": "clear business outcome"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://business.reddithelp.com/s/article/Reddit-Ads-Targeting\nTargeting: geolocations=[\"GB\", \"US\"], languages=[\"EN\"], communities=[\"r/startups\", \"r/Entrepreneur\", \"r/smallbusiness\"], keywords=[\"startup operations\", \"automate workflows\", \"small business software\"], locations=[\"FEED\", \"COMMENTS_PAGE\"]\nWhy this setup: Founder-focused subreddits aggregate self-identified decision-makers discussing operational bottlenecks.",
+      "whyItWorks": "Combining founder subreddits with operational keywords captures high-intent business owners.",
+      "principles": [
+        "reddit-communities-required",
+        "founder-subreddits",
+        "reddit-keywords-and-placements"
+      ],
+      "outcome": "[practitioner_guidance] Standard Reddit startup targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://business.reddithelp.com/s/article/Reddit-Ads-Targeting"
+    },
+    {
+      "title": "Reddit Targeting: Cloud, DevOps, and security infrastructure",
+      "situation": {
+        "businessType": "DevOps / cloud / security platform",
+        "audience": "SREs, platform engineers, and security teams",
+        "goal": "technical traffic and docs views",
+        "platform": "Reddit",
+        "proofAvailable": "technical architecture or benchmark"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://business.reddithelp.com/s/article/Reddit-Ads-Targeting\nTargeting: geolocations=[\"GB\", \"US\"], languages=[\"EN\"], communities=[\"r/devops\", \"r/aws\", \"r/kubernetes\", \"r/netsec\"], keywords=[\"observability\", \"deployment pipeline\", \"cloud security\"], locations=[\"FEED\", \"COMMENTS_PAGE\"], expandTargeting=false\nWhy this setup: Technical practitioners congregate in dedicated stack subreddits and actively evaluate tools in comments.",
+      "whyItWorks": "Tight stack-specific subreddits avoid wasted clicks from general tech news readers.",
+      "principles": [
+        "reddit-communities-required",
+        "stack-specific-subreddits",
+        "no-meta-interests-on-reddit"
+      ],
+      "outcome": "[practitioner_guidance] Standard Reddit DevOps targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://business.reddithelp.com/s/article/Reddit-Ads-Targeting"
+    },
+    {
+      "title": "Reddit Targeting: Productivity and knowledge-worker tools",
+      "situation": {
+        "businessType": "productivity SaaS or knowledge app",
+        "audience": "knowledge workers and power users",
+        "goal": "signups and trials",
+        "platform": "Reddit",
+        "proofAvailable": "workflow demonstration"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://business.reddithelp.com/s/article/Reddit-Ads-Targeting\nTargeting: geolocations=[\"GB\", \"US\"], languages=[\"EN\"], communities=[\"r/productivity\", \"r/notion\", \"r/ObsidianMD\"], keywords=[\"knowledge base\", \"daily workflow\", \"notes\"], locations=[\"FEED\", \"COMMENTS_PAGE\"]\nWhy this setup: Users in tool-centered productivity subreddits actively compare workflows and try new apps.",
+      "whyItWorks": "Targeting active workflow communities reaches early adopters who convert faster than broad audiences.",
+      "principles": [
+        "reddit-communities-required",
+        "workflow-subreddits",
+        "reddit-keywords-and-placements"
+      ],
+      "outcome": "[practitioner_guidance] Standard Reddit productivity targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://business.reddithelp.com/s/article/Reddit-Ads-Targeting"
+    },
+    {
+      "title": "Reddit Targeting: Niche consumer & e-commerce",
+      "situation": {
+        "businessType": "specialty e-commerce / D2C product",
+        "audience": "enthusiast buyers researching quality purchases",
+        "goal": "store visits and purchases",
+        "platform": "Reddit",
+        "proofAvailable": "product differentiator"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://business.reddithelp.com/s/article/Reddit-Ads-Targeting\nTargeting: geolocations=[\"GB\", \"US\"], languages=[\"EN\"], communities=[\"r/BuyItForLife\", \"r/Gadgets\"], keywords=[\"durable\", \"review\", \"recommendation\"], locations=[\"FEED\", \"COMMENTS_PAGE\"], expandTargeting=false\nWhy this setup: Enthusiast buyer subreddits mirror high-intent product research rather than impulse scrolling.",
+      "whyItWorks": "Product-research subreddits match Reddit users actively looking for recommendations.",
+      "principles": [
+        "reddit-communities-required",
+        "buyer-research-subreddits",
+        "no-meta-interests-on-reddit"
+      ],
+      "outcome": "[practitioner_guidance] Standard Reddit e-commerce targeting baseline; no numeric outcome claimed.",
+      "sourceRef": "https://business.reddithelp.com/s/article/Reddit-Ads-Targeting"
+    }
+  ]
+}
