@@ -1,0 +1,87 @@
+{
+  "schema": "proba.creative-cases/v1",
+  "version": "2026-12-06.reddit-formats",
+  "description": "Sourced Reddit Ads creative and format examples (Image Ads with clickable CTA buttons, B2B/SaaS traffic & lead-gen cases, and Free-Form/Text posts) so the planner can choose the right format and CTA for each goal.",
+  "cases": [
+    {
+      "title": "Reddit: Huntress (B2B cybersecurity) — multi-placement community targeting for IT decision-makers",
+      "situation": {
+        "businessType": "B2B cybersecurity / managed IT software",
+        "audience": "IT decision-makers and security practitioners in niche IT subreddits",
+        "goal": "qualified leads and pipeline",
+        "platform": "Reddit",
+        "proofAvailable": "product capabilities and customer proof"
+      },
+      "strongExample": "[verified_case] Source: https://www.business.reddit.com/success-stories/advertisers/huntress\nFormat: Multi-placement Reddit Ads (Feed + Conversation) with community targeting in IT/security subreddits\nHook: Speak directly to IT practitioners' real operational pain without enterprise hype\nCTA: Direct click to landing page / lead-gen flow",
+      "whyItWorks": "Targeting niche IT subreddits with multi-placement delivery puts the ad where practitioners already compare tools, turning awareness into sales-qualified pipeline.",
+      "principles": [
+        "community-targeting",
+        "multi-placement",
+        "practitioner-tone",
+        "b2b-pipeline"
+      ],
+      "outcome": "[verified_case] Published by Reddit for Business: decreased CPA by more than 50%; 40% of sales-qualified accounts sourced from Reddit converted into pipeline opportunities.",
+      "sourceRef": "https://www.business.reddit.com/success-stories/advertisers/huntress"
+    },
+    {
+      "title": "Reddit: Bitly (SaaS) — keyword and community targeting to drive high-intent site traffic",
+      "situation": {
+        "businessType": "SaaS link management and QR platform",
+        "audience": "digital marketers and tech practitioners asking problem-solving questions",
+        "goal": "traffic and new users",
+        "platform": "Reddit",
+        "proofAvailable": "product landing page"
+      },
+      "strongExample": "[verified_case] Source: https://www.business.reddit.com/success-stories/advertisers/bitly\nFormat: Paid Reddit Ads with keyword + community targeting driving directly to site\nHook: Meet users inside active problem-solving threads with a clear next step\nCTA: Clickable destination link / CTA button to product site",
+      "whyItWorks": "Pairing keyword + community targeting captures users who are actively researching a workflow problem, driving higher-intent clicks and longer time on site.",
+      "principles": [
+        "keyword-targeting",
+        "community-targeting",
+        "traffic-intent",
+        "clickable-cta"
+      ],
+      "outcome": "[verified_case] Published by Reddit for Business: drove over 10,000 new users to the site with CTR above goal and above industry average.",
+      "sourceRef": "https://www.business.reddit.com/success-stories/advertisers/bitly"
+    },
+    {
+      "title": "Reddit: Image Ads with CTA button — visual feed format for clicks, signups, and community joins",
+      "situation": {
+        "businessType": "SaaS, AI tool, or online community",
+        "audience": "practitioners scrolling busy feeds in targeted subreddits",
+        "goal": "clicks, signups, or Discord/community traffic",
+        "platform": "Reddit",
+        "proofAvailable": "product or pain-point image"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://business.reddithelp.com/s/article/image-ad-specifications\nFormat: IMAGE ad (1:1 or 4:3/4:5 graphic, <=100 char headline recommended) with destination URL and a clickable CTA button (Learn More, Sign Up, Download)\nHook: Clean visual showing the concrete workflow or pain point + concise peer-to-peer headline\nCTA: Clickable CTA button (e.g. LEARN_MORE or SIGN_UP) pointing directly to the landing page",
+      "whyItWorks": "In Reddit's feed, an Image Ad renders a dedicated clickable CTA button and destination bar below the visual, whereas a plain TEXT post has no CTA button and relies on an inline body link. When the goal is clicks or traffic and an image is available, Image Ads make the next step unmistakable while still allowing open comments.",
+      "principles": [
+        "image-ad-with-cta",
+        "clickable-cta",
+        "feed-stopping-visual",
+        "open-comments"
+      ],
+      "outcome": "[practitioner_guidance] Reddit Ads Image specification: supports clickable call_to_action button (Learn More, Sign Up, etc.) and destination URL with optional open comments.",
+      "sourceRef": "https://business.reddithelp.com/s/article/image-ad-specifications"
+    },
+    {
+      "title": "Reddit: Free-Form / Text Ads — native discussion format for deep technical storytelling",
+      "situation": {
+        "businessType": "developer tool or complex B2B workflow product",
+        "audience": "skeptical technical buyers who want architectural or builder context before clicking",
+        "goal": "discussion, engagement, or deep-funnel education",
+        "platform": "Reddit",
+        "proofAvailable": "founder story or technical breakdown"
+      },
+      "strongExample": "[practitioner_guidance] Source: https://www.business.reddit.com/advertise/ad-types/free-form\nFormat: TEXT / Free-Form native post with rich explanation, builder voice, inline links, and open comments (no separate CTA button)\nHook: Lead with a concrete technical breakdown or builder failure/learning story\nCTA: Inline destination link inside the post body + invitation to discuss in comments",
+      "whyItWorks": "When buyers need context before clicking out, a native text/free-form post reads like an organic megathread and earns comment engagement, trading away a formal CTA button for native reading flow.",
+      "principles": [
+        "native-discussion",
+        "builder-story",
+        "deep-funnel-context",
+        "open-comments"
+      ],
+      "outcome": "[practitioner_guidance] Reddit Free-Form / Text format: mirrors organic Reddit posts with inline links and comment threads instead of an external CTA button.",
+      "sourceRef": "https://www.business.reddit.com/advertise/ad-types/free-form"
+    }
+  ]
+}
